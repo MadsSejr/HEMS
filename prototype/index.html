@@ -96,14 +96,21 @@ section{position:relative}
 /* Besparelsen: jo flere enheder, jo mere sparer du */
 .sv{height:520vh;background:var(--stage)}
 .sv .st{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;display:grid;align-items:center}
-.sv .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,4vw,64px);align-items:center;max-width:1680px;padding:0 max(3vw,20px)}
+.sv .in{position:relative;z-index:2;width:100%;max-width:1680px;padding:0 max(4vw,20px)}
+.svp{max-width:600px}
+.mini.svbg{position:absolute;top:50%;left:calc(50% + 20vw);width:max(100vw,166svh);aspect-ratio:16/10;transform:translate(-50%,-50%);border-radius:0}
+.svsh{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.95) 0%,rgba(5,6,8,.88) 30%,rgba(5,6,8,.35) 50%,rgba(5,6,8,0) 66%),linear-gradient(0deg,rgba(5,6,8,.5),transparent 25%)}
+.ben{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.ben li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--smut);transition:color .5s}
+.ben li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid rgba(255,255,255,.2);color:transparent;transition:all .5s var(--e)}
+.ben li.on{color:#fff}.ben li.on i{background:var(--c);border-color:var(--c);color:#04130f}
 .sv .big{font-size:clamp(60px,7.4vw,124px);font-weight:600;letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--okd);white-space:nowrap}
 .sv .big small{font-size:.36em;letter-spacing:-.02em;margin-left:.08em;color:#fff}
 .sv .msg{position:relative;min-height:150px;margin-top:20px}.sv .msg>div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:all .6s var(--e)}.sv .msg>div.on{opacity:1;transform:none}
 .lvl{display:flex;align-items:center;gap:16px;margin-top:28px}
 .lvl svg{width:84px;height:84px;transform:rotate(-90deg)}.lvl circle{fill:none;stroke-width:8}.lvl .bgc{stroke:rgba(255,255,255,.12)}.lvl .fg{stroke:var(--mint);stroke-linecap:round;transition:stroke-dashoffset 1s var(--e)}
 .lvl b{display:block;font-size:22px;letter-spacing:-.02em}
-.steps4{display:flex;gap:8px;margin-top:24px;flex-wrap:nowrap}.steps4 span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.16);font-size:14px;white-space:nowrap;color:var(--smut);transition:all .4s var(--e)}
+.steps4{display:flex;gap:10px;margin-top:22px;flex-wrap:nowrap}.steps4 span{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.16);font-size:14px;white-space:nowrap;color:var(--smut);transition:all .4s var(--e)}
 .steps4 span i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.35;transition:opacity .4s}
 .steps4 span.on{color:#fff;border-color:var(--c);background:rgba(255,255,255,.06)}.steps4 span.on i{opacity:1}
 .mini{position:relative;aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:#1b211d url(img/home.jpg) center/cover}
@@ -111,7 +118,7 @@ section{position:relative}
 .mini .flows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .plus{position:absolute;padding:8px 12px;border-radius:12px;background:rgba(10,12,16,.7);border:1px solid rgba(255,255,255,.2);font-weight:600;color:var(--okd);font-size:18px;backdrop-filter:blur(12px);animation:plus 1.8s var(--e) both;pointer-events:none;white-space:nowrap}
 @keyframes plus{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1;transform:translate(-50%,-30px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
-@media(max-width:860px){.steps4{flex-wrap:wrap}.sv .in{grid-template-columns:1fr;gap:20px}.sv .msg{min-height:110px}.lvl{margin-top:12px}}
+@media(max-width:860px){.steps4{flex-wrap:wrap}.sv .st{align-items:end;padding-bottom:28px}.mini.svbg{left:50%;width:max(100vw,165svh);top:34%}.svsh{background:linear-gradient(0deg,rgba(5,6,8,.96) 45%,rgba(5,6,8,.2) 75%,transparent)}.ben{grid-template-columns:1fr}.sv .msg{min-height:110px}.lvl{margin-top:12px}}
 
 /* 3 En dag: galleri */
 .dgtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(5vw,20px) 24px;scrollbar-width:none}.dgtrack::-webkit-scrollbar{display:none}
@@ -142,7 +149,7 @@ section{position:relative}
 .kw{display:grid;gap:2px;margin-top:22px;max-width:460px}
 .kw div{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
 .kw i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}.kw span{color:var(--smut)}.kw b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
-.hand{position:relative;justify-self:center;width:min(440px,36vw);aspect-ratio:2/3;margin-bottom:-260px;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.hand{position:relative;justify-self:center;width:min(440px,36vw);aspect-ratio:2/3;margin-bottom:-170px;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
 .hand>img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hand .htop{inset:auto;left:36.667%;top:11.111%;width:46.667%;height:58.889%;pointer-events:none}
 .hscr{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;background:#07090c;color:#fff;font-size:19px;padding:70px 22px 22px;display:grid;gap:12px;align-content:start}
@@ -157,9 +164,12 @@ section{position:relative}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.bt.big,.bt.wide{grid-column:auto}}
 
 /* Styr dit hjem og hjælp elnettet */
-.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:stretch;margin-top:40px}
-.ctl .ph{display:grid;place-items:center;--pw:min(300px,29svh)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:stretch;margin-top:28px}
+.ctl .ph{display:grid;place-items:center;--pw:min(290px,26svh)}
 .ctl .map{aspect-ratio:auto;height:auto}
+.ctlseg button[aria-pressed=false]{color:#d6d9df}
+.ctlseg{position:absolute;z-index:5;right:16px;top:16px;background:rgba(10,12,16,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ctlcta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
 .dv{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;font:inherit;color:#fff;cursor:pointer}
 .dv .dt{width:.7em;height:.7em;border-radius:50%;background:var(--c);flex:none}
 .dv.sel{box-shadow:0 0 0 2px var(--c)}
@@ -227,19 +237,26 @@ select.inp{appearance:auto}
 .tile .tb{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:99px;background:rgba(255,255,255,.07)}
 .tile .tb button{min-height:34px;border:0;border-radius:99px;background:none;color:var(--smut);font:500 13px var(--f);cursor:pointer;transition:all .25s var(--e)}
 .tile .tb button[aria-pressed=true]{background:#fff;color:#050608}
-.hw{width:min(1600px,calc(100% - 2*max(3vw,20px)));margin:0 auto;padding-bottom:clamp(60px,8vw,100px)}
-.hmw{position:relative}
 .rl2{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);display:grid;gap:6px}
 .rl2 .hd2{display:flex;align-items:center;gap:10px}.rl2 .hd2 i{width:10px;height:10px;border-radius:50%;background:var(--c)}.rl2 .hd2 b{font-size:16px}.rl2 .hd2 small{color:var(--smut);font-size:12px;margin-left:4px}.rl2 .hd2 button{margin-left:auto;font-size:13px}
 .rl2 .ln{display:flex;justify-content:space-between;font-size:14px;color:var(--smut);padding-left:20px}.rl2 .ln b{color:#fff;font-weight:500;white-space:nowrap}
-.map.hmap{aspect-ratio:1/.45;border-radius:32px}
-.hmw .save{left:20px;right:auto;top:20px;text-align:left}.hmw .save .lv{justify-content:flex-start}
-.hw .tiles{margin-top:12px;gap:10px}.hw .tile .th{aspect-ratio:16/7}
-.sum{margin-top:12px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:16px 16px 16px 24px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.det{scrollbar-width:none}.det::-webkit-scrollbar{display:none}
+#rec{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}#rec>.tot,#rec>details,#rec>p{grid-column:1/-1}
+@media(max-width:700px){#rec{grid-template-columns:1fr}}
+.hv2{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.map.hmap{position:absolute;top:50%;left:calc(50% + 10vw);width:max(100vw,166svh);aspect-ratio:16/10;transform:translate(-50%,-50%);border-radius:0}
+.hv2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,6,8,.55),transparent 30%),linear-gradient(0deg,rgba(5,6,8,.6),transparent 26%)}
+.hrail{position:absolute;z-index:3;left:20px;top:20px;width:272px;max-height:calc(100% - 140px);overflow:auto;scrollbar-width:none;padding:8px;border-radius:24px;background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.hrail::-webkit-scrollbar{display:none}
+.hrail .tiles{grid-template-columns:1fr;gap:6px;margin-top:6px}
+.hrail .tile{grid-template-columns:64px 1fr;align-items:center;gap:6px 12px;padding:7px;border-radius:16px}
+.hrail .tile .th{grid-row:span 2;aspect-ratio:1;border-radius:11px}.hrail .tile .th em{width:20px;height:20px;font-size:11px;right:4px;top:4px}
+.hrail .tile b{font-size:14px;padding:0}.hrail .tile .tb button{min-height:28px;font-size:12px}
+.sum{position:absolute;z-index:3;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px 14px 14px 24px;border-radius:26px;background:rgba(10,12,16,.7);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .sum .who{display:flex;align-items:center;gap:12px;flex:1 1 280px}.sum .who b{display:block;font-size:16px}.sum .who span{font-size:14px;color:var(--smut)}
 .sum .sv2{display:grid;text-align:right}.sum .sv2 b{font-size:26px;color:var(--okd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.sum .sv2 span{font-size:12px;color:var(--smut)}
 .sum .act{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:860px){.map.hmap{aspect-ratio:4/3}.sum .sv2{text-align:left}}
+@media(max-width:860px){.hv2{height:auto;min-height:0;display:grid;gap:12px;padding:0 20px 40px}.hv2::after{display:none}.map.hmap{position:relative;left:auto;top:auto;width:100%;transform:none;border-radius:24px}.hrail,.sum{position:static;width:auto;max-height:none}.hrail .tiles{grid-template-columns:1fr}.sum .sv2{text-align:left}}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:20px;align-items:start}
 .map{position:relative;aspect-ratio:16/9;border-radius:32px;overflow:hidden;background:#1b211d url(img/home.jpg) center/cover no-repeat}
 .map .tint{position:absolute;inset:0;pointer-events:none;transition:background .8s var(--e)}
@@ -321,7 +338,7 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
 .dock .t{flex:1}
 .dock .btn{flex:none}
 .dock .btn+.btn{margin-left:-6px}
-@media(max-width:620px){.dock .gl{display:none}.dock{padding-left:16px}}
+@media(max-width:620px){.dock .opt{display:none}.dock .stars{margin-right:auto}.dock .gl{display:none}.dock{padding-left:16px}}
 .toast{position:fixed;z-index:90;left:50%;top:20px;transform:translate(-50%,-150%);padding:12px 20px;border-radius:99px;background:#121419;color:#fff;font-size:14px;transition:transform .4s var(--e)}.toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.reveal p span{opacity:1}}
 </style>
@@ -359,16 +376,18 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
 
 <!-- Besparelsen -->
 <section class="sv" id="spar" aria-label="Jo flere enheder, jo mere sparer du">
-  <div class="st"><div class="wrap in">
-    <div>
+  <div class="st">
+    <div class="mini svbg" id="svMap"><div class="dim" id="svDim"></div><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
+    <div class="svsh" aria-hidden="true"></div>
+    <div class="wrap in"><div class="svp">
       <p class="eb" id="svEb">Den gennemsnitlige kunde sparede</p>
       <div class="big" id="svN" aria-live="polite">0<small> kr.</small></div>
       <div class="msg" id="svMsg"></div>
-      <div class="lvl"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" id="svRing" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div><span class="sm" style="color:var(--smut)">Smart-niveau</span><b id="svLvl">Ikke koblet på endnu</b></div></div>
       <div class="steps4" id="svSteps"></div>
-    </div>
-    <div class="mini" id="svMap"><div class="dim" id="svDim"></div><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
-  </div></div>
+      <p class="xs" style="color:var(--smut);margin-top:26px;font-weight:600;letter-spacing:.08em">DET FÅR DU</p>
+      <ul class="ben" id="svBen"></ul>
+    </div></div>
+  </div>
 </section>
 
 <!-- 3 En dag med NRGi Smart -->
@@ -397,7 +416,8 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
       <div class="bhx"><p class="eb" style="color:var(--mint)">Live</p><h3 style="margin-top:6px;font-size:clamp(28px,3vw,44px)">Se hvad dit hjem laver. Lige nu.</h3>
         <p style="color:#d6d9df;margin-top:12px;max-width:440px">Strømmen flyder mellem dine enheder, og appen viser præcis hvor meget hver enkelt producerer og bruger. Sekund for sekund.</p>
         <div class="kw" id="kw"></div>
-        <p class="xs" style="color:var(--smut);margin-top:14px">I dag: <b style="color:#fff" id="kwDay">18,4 kWh</b> produceret · <b style="color:#fff">72 %</b> egen strøm*</p></div>
+        <p class="xs" style="color:var(--smut);margin-top:14px">I dag: <b style="color:#fff" id="kwDay">18,4 kWh</b> produceret · <b style="color:#fff">72 %</b> egen strøm*</p>
+        <a class="btn pri" href="#hjem" style="margin-top:26px">Se hvad det betyder for dit hjem</a></div>
       <div class="hand" id="hand"><img src="img/b-haand.jpg" alt="En hånd holder en telefon med MitNRGi" loading="lazy">
         <div class="hscr" id="hScr"><div class="nt"></div><div class="hd"><span>MitNRGi</span><span>12.00</span></div><div class="t">Dit hjem nu</div>
           <div class="mini" id="hMap" style="border-radius:14px"><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
@@ -408,13 +428,13 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
 </div></section>
 
 <!-- Styr dit hjem og hjælp elnettet -->
-<section class="stage pad" id="styr" style="padding-top:clamp(120px,14vw,200px)"><div class="wrap">
-  <div class="top"><p class="eb">Dit hjem i lommen</p><h2 class="d2" style="margin-top:10px;max-width:640px" id="ctlH">Tryk på telefonen. Se dit hjem reagere.</h2><p class="lead" style="margin-top:14px;max-width:560px" id="ctlP">Vælg en enhed i appen, og se hvad den laver i dit hjem lige nu. Slå den til og fra, som du vil.</p>
-    <div class="seg" role="tablist" id="ctlMode" style="margin-top:24px"><button role="tab" aria-pressed="true" data-m="ctl">Styr dit hjem</button><button role="tab" aria-pressed="false" data-m="grid">Tjen penge</button></div></div>
+<section class="stage pad" id="styr" style="padding-top:clamp(110px,12vw,180px);padding-bottom:clamp(60px,7vw,100px)"><div class="wrap">
+  <div class="top"><p class="eb">Dit hjem i lommen</p><h2 style="margin-top:10px;max-width:640px;font-size:clamp(32px,3.6vw,54px)">Tryk på telefonen. Se dit hjem reagere.</h2><p class="lead" style="margin-top:12px;max-width:600px;min-height:2.9em" id="ctlP">Vælg en enhed i appen, og se hvad den laver i dit hjem lige nu. Slå den til og fra, som du vil.</p></div>
   <div class="ctl">
     <div class="ph"><div class="phone" id="ctlPhone"><div class="isl"></div><div class="app" id="ctlApp"></div><div class="tabs"><span>Hjem</span><span>Spar</span><span id="tTjen">Tjen</span><span class="on" id="tEnh">Enheder</span></div></div></div>
-    <div class="map" id="ctlMap"><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
+    <div class="map" id="ctlMap"><div class="seg ctlseg" role="tablist" id="ctlMode"><button role="tab" aria-pressed="true" data-m="ctl">Styr dit hjem</button><button role="tab" aria-pressed="false" data-m="grid">Tjen penge</button></div><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
   </div>
+  <div class="ctlcta"><p class="lead" style="max-width:560px">Se hvad NRGi Smart kan gøre for netop dit hjem.</p><a class="btn pri" href="#hjem">Se hvad det betyder for dit hjem</a></div>
 </div></section>
 
 <!-- 6 Produkter -->
@@ -432,10 +452,9 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
   <div class="wrap" style="padding-top:clamp(80px,10vw,120px);padding-bottom:28px">
     <p class="eb">Fortæl os om dine behov</p><h2 class="d2" style="margin-top:10px">Se hvad det betyder for dit hjem.</h2><p class="lead" style="margin-top:14px;max-width:640px">Vælg hvad du har i dag, og hvad du er interesseret i. Se dit hjem reagere, og hvad du kan spare.</p>
   </div>
-  <div class="hw">
-    <div class="hmw"><div class="map hmap" id="map"><svg class="flows" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
-      <div class="save" aria-live="polite"><span class="xs" style="color:var(--smut)">Du kan spare ca.</span><span class="num" id="saveN">0 kr.</span><span class="xs" style="color:var(--smut)">om året*</span><div class="lv"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="rgba(255,255,255,.15)"/><circle id="lvR" cx="20" cy="20" r="16" stroke="var(--mint)" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" style="transition:stroke-dashoffset 1s var(--e)"/></svg><span id="lvT">Smart-niveau</span></div></div></div>
-    <div class="tiles" id="tiles"></div>
+  <div class="hv2">
+    <div class="map hmap" id="map"><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
+    <div class="hrail" role="group" aria-label="Dine enheder"><p class="xs" style="color:var(--smut);font-weight:600;letter-spacing:.08em;padding:4px 6px 2px">DIT HJEM</p><div class="tiles" id="tiles"></div></div>
     <div class="sum" id="sum" aria-live="polite"></div>
   </div>
 </section>
@@ -506,11 +525,11 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
 </div></div>
 
 <!-- Detaljer om løsningen -->
-<div class="mo" id="detMo" role="dialog" aria-modal="true" aria-labelledby="detT"><div class="sheet stage" style="width:min(560px,100%);max-height:88svh;overflow:auto;background:#121419;color:#fff">
+<div class="mo" id="detMo" role="dialog" aria-modal="true" aria-labelledby="detT"><div class="sheet stage det" style="width:min(900px,100%);max-height:90svh;overflow:auto;background:#121419;color:#fff;padding:36px">
   <button class="x" data-close aria-label="Luk" style="background:rgba(255,255,255,.1);color:#fff">×</button>
   <p class="eb">Din løsning</p><h3 id="detT" class="d3" style="margin-top:8px">Det her får du</h3>
   <div id="rec" style="margin-top:8px"></div>
-  <div style="display:grid;gap:8px;margin-top:20px"><button class="btn pri" data-talk>Få en uforpligtende snak</button><button class="btn gl" data-save>Gem i MitNRGi</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:24px"><button class="btn pri" data-talk>Få en uforpligtende snak</button><button class="btn gl" data-save>Gem i MitNRGi</button>
     <label class="lnk sm" style="text-align:center;cursor:pointer;color:var(--smut);margin-top:4px">Upload et foto af dit eget hus<input type="file" id="file" accept="image/*" hidden></label></div>
 </div></div>
 
@@ -679,7 +698,8 @@ const SV = [
   { k: 'solar', n: 960, eb: 'Med solceller oveni sparer du ca.', h: 'om året.*', p: 'Dit hjem bruger din egen solstrøm først, og resten sælges, når det betaler sig.' },
   { k: 'batt', n: 2150, eb: 'Med et husbatteri sparer du ca.', h: 'om året.*', p: 'Batteriet gemmer solstrømmen til de dyre timer og hjælper elnettet mod betaling.' },
   { k: 'heat', n: 2150, eb: 'Et fuldt smart hjem sparer ca.', h: 'om året.*', p: 'Varmepumpen kommer med i appen med fast service. Alt styres ét sted, automatisk.' }];
-const LVL = ['Ikke koblet på endnu', 'Godt i gang', 'Smart', 'Smartere', 'Fuldt smart'];
+const BEN = [['ev', 'Strøm når den er billigst'], ['solar', 'Din egen solstrøm først'], ['batt', 'Betaling for at hjælpe elnettet'], ['heat', 'Hele hjemmet samlet i én app']];
+$('#svBen').innerHTML = BEN.map(([k, t]) => `<li style="--c:${P[k].c}"><i>✓</i>${t}</li>`).join('');
 $('#svMsg').innerHTML = SV.map(x => `<div><p style="font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em">${x.h}</p><p class="lead" style="margin-top:10px;max-width:460px">${x.p}</p></div>`).join('');
 $('#svSteps').innerHTML = SV.slice(1).map(x => `<span style="--c:${P[x.k].c}"><i></i>${nm(x.k)}</span>`).join('');
 let svI = -1, svVal = 0;
@@ -693,7 +713,7 @@ function sv() {
   $('#svEb').textContent = x.eb; bigTo($('#svN'), svVal, x.n); svVal = x.n;
   $$('#svMsg>div').forEach((d, j) => d.classList.toggle('on', j === i));
   $$('#svSteps span').forEach((d, j) => d.classList.toggle('on', j < i));
-  $('#svRing').style.strokeDashoffset = 226.2 * (1 - i / 4); $('#svLvl').textContent = LVL[i];
+  $$('#svBen li').forEach((d, j) => d.classList.toggle('on', j < i));
   $('#svDim').style.background = i ? 'rgba(5,6,8,.22)' : 'rgba(5,6,8,.55)';
   const state = {}, isNew = {}; SV.slice(1, i + 1).forEach(y => state[y.k] = 'have'); if (up && x.k) isNew[x.k] = true;
   drawMap($('#svMap'), state, { h: .625, cards: x.k ? [x.k] : [], isNew, gridCard: false });
@@ -736,8 +756,8 @@ function coin() {
   setTimeout(() => c.remove(), 1800);
 }
 const CTLTXT = { ctl: ['Tryk på telefonen. Se dit hjem reagere.', 'Vælg en enhed i appen, og se hvad den laver i dit hjem lige nu. Slå den til og fra, som du vil.'],
-  grid: ['Sådan tjener dit hjem penge.', 'Når der er travlt på elnettet, kan dit batteri og din ladeboks holde en kort pause. Det mærker du ikke, men elnettet gør. Og du får betaling for det.'] };
-$$('#ctlMode button').forEach(b => b.onclick = () => { ctl.mode = b.dataset.m; if (ctl.mode === 'grid') ctl.grid = 'busy'; $$('#ctlMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ctlH').textContent = CTLTXT[ctl.mode][0]; $('#ctlP').textContent = CTLTXT[ctl.mode][1]; renderCtl(); });
+  grid: ['', 'Når elnettet har travlt, holder batteri og ladeboks en kort pause. Du mærker det ikke, og du får betaling for det.'] };
+$$('#ctlMode button').forEach(b => b.onclick = () => { ctl.mode = b.dataset.m; if (ctl.mode === 'grid') ctl.grid = 'busy'; $$('#ctlMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ctlP').textContent = CTLTXT[ctl.mode][1]; renderCtl(); });
 
 /* Produktscene med faner */
 let pi = 0;
@@ -799,7 +819,7 @@ function renderTiles() {
 let lastSave = 0;
 function drawHome() {
   const isNew = {}; K.forEach(k => { if (st[k] !== 'none' && prev[k] !== st[k]) isNew[k] = true; prev[k] = st[k]; });
-  drawMap($('#map'), st, { h: mapH($('#map')), cards: 'all', isNew, gridV: 'Sælger 2,1 kW' });
+  drawMap($('#map'), st, { h: .625, cards: 'all', isNew, gridCard: false });
 }
 function totals() {
   const sel = K.filter(k => st[k] !== 'none');
@@ -808,8 +828,6 @@ function totals() {
 function animTo(el, from, to) { const t0 = performance.now(), dur = reduce ? 1 : 900; (function s(n) { const t = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - t, 3); el.textContent = kr(from + (to - from) * e); if (t < 1) requestAnimationFrame(s); })(t0); }
 function renderRec() {
   const T = totals(), n = T.sel.length;
-  animTo($('#saveN'), lastSave, T.b + T.f); lastSave = T.b + T.f;
-  $('#lvR').style.strokeDashoffset = 100.5 * (1 - n / K.length); $('#lvT').textContent = `Smart-niveau ${n} af ${K.length}`;
   const evWant = st.ev === 'want', otherWant = K.some(k => k !== 'ev' && st[k] === 'want');
   const prodPrice = k => st[k] === 'have' ? 'Du har den allerede' : k === 'ev' ? 'Fra 2.495 kr.' : 'Pris efter dit behov';
   $('#rec').innerHTML = n ? T.sel.map(k => `<div class="rl2" style="--c:${P[k].c}"><div class="hd2"><i></i><b>${nm(k)}</b><small>${st[k] === 'have' ? 'Har jeg' : 'Vil have'}</small><button class="lnk" data-goto="${k}">Se produkt <span>→</span></button></div>
@@ -893,14 +911,21 @@ $$('#tkMo [data-close]').forEach(b => b.onclick = tkM.close);
 document.addEventListener('click', e => { if (e.target.closest('[data-talk]')) { detM.close(); openTalk(); } });
 
 /* Fast bundbjælke */
-let dockMode = '';
-function renderDock() {
-  const T = totals();
-  if (T.sel.length) $('#dock').innerHTML = `<span class="dots">${T.sel.map(k => `<i style="--c:${P[k].c}"></i>`).join('')}</span><span class="t"><b>${T.sel.map(k => P[k].short || P[k].n).join(', ')}</b><span style="color:var(--smut)">${T.m} kr./md. · spar ca. ${kr(T.b + T.f)} om året</span></span><button class="btn gl sm" data-talk>Få en snak</button><a class="btn pri sm" href="#hjem">Se din løsning</a>`;
-  else $('#dock').innerHTML = `<span class="stars" data-stars>${STAR.repeat(5)}</span><span class="t"><b>NRGi Smart</b><span style="color:var(--smut)">4,8 på Trustpilot</span></span><a class="btn gl sm" href="#hent">Kom i gang med appen</a><a class="btn pri sm" href="#hjem">Fortæl os om dine behov</a>`;
-  $$('#dock [data-save]').forEach(b => b.onclick = openSave);
+let dockMode = '', touched = false;
+function renderDock(mode) {
+  const T = totals(); dockMode = mode;
+  if (mode === 'sel') $('#dock').innerHTML = `<span class="dots">${T.sel.map(k => `<i style="--c:${P[k].c}"></i>`).join('')}</span><span class="t"><b>${T.sel.map(k => P[k].short || P[k].n).join(', ')}</b><span style="color:var(--smut)">Du kan spare ca. ${kr(T.b + T.f)} om året*</span></span><button class="btn gl sm" data-talk>Få en snak</button><a class="btn pri sm" href="#hjem">Se din løsning</a>`;
+  else $('#dock').innerHTML = `<span class="stars" data-stars>${STAR.repeat(5)}</span><span class="t opt"><b>Hvad kan NRGi Smart gøre for dig?</b><span style="color:var(--smut)">4,8 på Trustpilot · 10.000+ anmeldelser</span></span><a class="btn pri sm" href="#hjem">Se hvad det betyder for dit hjem</a>`;
 }
-function changed() { renderProd(); renderTiles(); drawHome(); renderRec(); renderDock(); }
+function dock() {
+  const vh = innerHeight, box = s => $(s).getBoundingClientRect(), hj = box('#hjem'), ks = box('#start'), en = box('.end');
+  const inside = q => q.top < vh * .6 && q.bottom > vh * .4;
+  const mode = hj.top > vh * .6 ? 'short' : 'sel', has = touched && totals().sel.length > 0;
+  const show = scrollY > $('#top').offsetHeight - vh * .3 && !inside(hj) && !inside(ks) && en.top > vh * .6 && (mode === 'short' || has);
+  if (mode !== dockMode || (mode === 'sel' && dock.sig !== JSON.stringify(st))) { renderDock(mode); dock.sig = JSON.stringify(st); }
+  $('#dock').classList.toggle('on', show);
+}
+function changed(init) { if (init !== true) touched = true; renderProd(); renderTiles(); drawHome(); renderRec(); dockMode = ''; dock(); }
 
 /* Gem i MitNRGi */
 const openSave = () => { $('#sF').hidden = false; $('#sD').hidden = true; sbM.open(); }, done = () => { $('#sF').hidden = true; $('#sD').hidden = false; };
@@ -911,7 +936,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') $$('.mo').forEach(m =
 let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2400); };
 
 $('#file').onchange = e => { const fl = e.target.files[0]; if (fl) $('#map').style.backgroundImage = `url(${URL.createObjectURL(fl)})`; };
-changed(); renderCtl();
+changed(true); renderCtl();
 addEventListener('resize', () => { renderCtl(); drawHome(); });
 
 /* Scroll */
@@ -922,8 +947,7 @@ function onScroll() {
   const r = rvEl.getBoundingClientRect(), t = clamp((vh * .85 - r.top) / (r.height + vh * .35));
   words.forEach((w, i) => w.style.opacity = reduce ? 1 : (i / words.length < t ? 1 : .14));
   hero(); sv(); kg();
-  const inView = el => { const q = el.getBoundingClientRect(); return q.top < vh * .6 && q.bottom > vh * .4; }, inHome = inView($('#hjem')) || inView($('#styr')) || inView($('#start')), endR = $('.end').getBoundingClientRect();
-  $('#dock').classList.toggle('on', scrollY > $('#top').offsetHeight - vh * .3 && !inHome && endR.top > vh * .5);
+  dock();
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); addEventListener('resize', onScroll); onScroll();
 }
