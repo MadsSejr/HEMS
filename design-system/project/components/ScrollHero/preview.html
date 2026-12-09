@@ -1,0 +1,75 @@
+<!-- @dsCard group="Hero og fortælling" height=600 subtitle="Scroll i feltet: huset bliver til en telefon, og scenen går fra mørk til lys" -->
+<div id="sc" class="h-scroller" style="height:600px;position:relative">
+  <div id="track" style="height:2400px;position:relative">
+    <div id="stage" style="position:sticky;top:0;height:600px;overflow:hidden;background:var(--stage);color:var(--stage-ink)">
+      <div id="light" aria-hidden="true" style="position:absolute;inset:0;background:var(--surface-50);opacity:0"></div>
+      <div id="glow" aria-hidden="true" style="position:absolute;left:50%;top:58%;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:radial-gradient(closest-side,rgba(94,230,192,.28),transparent);"></div>
+
+      <div id="phone" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:280px;height:560px;margin:-260px 0 0 -140px;border-radius:var(--radius-xl);box-shadow:0 0 0 10px #1c1f25,0 0 0 11px #3a3f48,var(--shadow-float);opacity:0;background:var(--stage)">
+        <div style="position:absolute;top:12px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:var(--radius-pill);background:#000"></div>
+        <div id="app" style="position:absolute;left:16px;right:16px;bottom:20px;display:grid;gap:10px;opacity:0">
+          <div class="h-glass h-glass--stage" style="padding:14px 16px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--stage-muted)">Sparet denne måned</div><div class="title">312 kr.</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="h-glass h-glass--stage" style="padding:12px 14px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-solar)">Sol</div><div class="label">3,4 kW</div></div>
+            <div class="h-glass h-glass--stage" style="padding:12px 14px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-battery)">Batteri</div><div class="label">82 %</div></div>
+          </div>
+        </div>
+      </div>
+
+      <svg id="house" viewBox="0 0 400 300" aria-hidden="true" style="position:absolute;left:50%;top:56%;width:420px;margin-left:-210px;transform-origin:50% 50%;overflow:visible">
+        <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round">
+          <path d="M60 140 L200 40 L340 140"/>
+          <rect x="80" y="130" width="240" height="150" rx="6"/>
+          <rect x="175" y="200" width="50" height="80" rx="4"/>
+        </g>
+        <g stroke="var(--flow-solar)" stroke-width="2" fill="rgba(94,230,192,.15)">
+          <path d="M210 52 L300 116 L268 116 L196 64 Z"/>
+        </g>
+        <rect x="105" y="165" width="48" height="40" rx="4" fill="rgba(255,255,255,.9)" id="win1"/>
+        <rect x="247" y="165" width="48" height="40" rx="4" fill="rgba(255,255,255,.9)" id="win2"/>
+        <line x1="0" y1="280" x2="400" y2="280" stroke="rgba(255,255,255,.25)"/>
+      </svg>
+
+      <div style="position:absolute;left:0;right:0;top:56px;text-align:center;padding:0 24px">
+        <div id="h1" class="display-xl" style="will-change:transform,opacity">Dit hus.</div>
+        <div id="h2" class="display-xl" style="opacity:0;position:absolute;left:0;right:0;top:0">I lommen.</div>
+      </div>
+      <div id="outro" style="position:absolute;left:0;right:0;bottom:40px;text-align:center;padding:0 24px;opacity:0;color:var(--ink)">
+        <p class="lead" style="max-width:520px;margin:0 auto 16px">Se hvad hver enhed bruger og producerer. HEMS flytter forbruget til de billigste timer.</p>
+        <a class="h-btn h-btn--primary" href="#">Få HEMS</a>
+      </div>
+      <div id="hint" class="caption" style="position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--stage-muted)">Scroll ↓</div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const sc = $('sc'), track = $('track');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => 1 - Math.pow(1 - t, 3);
+function render() {
+  const p = reduce ? (sc.scrollTop > 10 ? 1 : 0) : clamp(sc.scrollTop / (track.offsetHeight - sc.clientHeight));
+  const a = ease(seg(p, 0, .3)), b = ease(seg(p, .3, .65)), c = ease(seg(p, .7, .95));
+  // 1: huset kommer nærmere
+  const hs = (0.9 + a * 0.25) * (1 - b * 0.6);
+  $('house').style.transform = `translateY(${-b * 150}px) scale(${hs})`;
+  $('house').style.opacity = 1 - c;
+  $('h1').style.transform = `translateY(${-a * 20}px) scale(${1 - b * .1})`;
+  $('h1').style.opacity = 1 - b * 1.6;
+  // 2: telefonen lukker sig om huset
+  $('phone').style.opacity = b;
+  $('phone').style.transform = `scale(${2.6 - b * 1.6})`;
+  $('h2').style.opacity = clamp(b * 1.6 - .4) * (1 - c);
+  $('app').style.opacity = clamp(b * 2 - 1);
+  $('glow').style.opacity = 1 - c;
+  // 3: overgang fra mørk scene til lys sektion
+  $('light').style.opacity = c;
+  $('phone').style.translate = `0 ${-c * 40}px`;
+  $('outro').style.opacity = c; $('outro').style.transform = `translateY(${(1 - c) * 24}px)`;
+  $('hint').style.opacity = 1 - a;
+}
+sc.addEventListener('scroll', () => requestAnimationFrame(render), { passive: true }); render();
+document.querySelector('a').addEventListener('click', e => e.preventDefault());
+</script>

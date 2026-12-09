@@ -1,0 +1,30 @@
+<!-- @dsCard height=288 -->
+<div style="position:relative;width:960px;height:288px;background:var(--surface-50);overflow:hidden">
+<style>
+.c-ink{fill:var(--ink)} .c-brand{fill:var(--brand)} .c-solar{fill:var(--flow-solar)} .c-batt{fill:var(--flow-battery)} .c-tint{fill:var(--surface-200)} .c-cut{fill:var(--surface-50)}
+.c-slab{rx:var(--radius-xl)} .c-pill{rx:56px} .c-dash{rx:6px} .c-card{rx:var(--radius-lg)}
+</style>
+<svg width="960" height="120" viewBox="0 0 960 120" aria-hidden="true" style="position:absolute;left:0;top:0">
+  <!--
+    blocks: ink slab 448x160 (radius-xl), brand pill 160x112 (radius-pill), flow-solar 128x112 (radius-lg), flow-battery 200x112 (radius-lg) bleeding right, surface-200 tint 64x112
+    arrangement: a strip of unequal bands across the top, the slab bleeding off the top and left, the last block off the right edge
+    pattern: energy dashes, pills cut out of the ink slab at a 32px pitch (space-8); chosen because the system's own motif is energy flowing between devices, drawn as dashes in EnergyFlow
+    scales: gaps space-4 (16px), pitch space-8 (32px), radii radius-xl 48, radius-lg 32, pill = half of 112, dash 12x12 rx 6
+  -->
+  <rect class="c-ink c-slab" x="-48" y="-48" width="496" height="160"/>
+  <g class="c-cut">
+    <rect class="c-dash" x="32" y="52" width="36" height="12"/><rect class="c-dash" x="96" y="52" width="36" height="12"/><rect class="c-dash" x="160" y="52" width="36" height="12"/>
+    <rect class="c-dash" x="224" y="52" width="36" height="12"/><rect class="c-dash" x="288" y="52" width="36" height="12"/><rect class="c-dash" x="352" y="52" width="36" height="12"/>
+    <rect class="c-dash" x="64" y="84" width="12" height="12"/><rect class="c-dash" x="128" y="84" width="12" height="12"/><rect class="c-dash" x="192" y="84" width="12" height="12"/>
+    <rect class="c-dash" x="256" y="84" width="12" height="12"/><rect class="c-dash" x="320" y="84" width="12" height="12"/><rect class="c-dash" x="384" y="84" width="12" height="12"/>
+  </g>
+  <rect class="c-brand c-pill" x="464" y="0" width="160" height="112"/>
+  <rect class="c-solar c-card" x="640" y="-32" width="128" height="144"/>
+  <rect class="c-tint c-card" x="784" y="0" width="64" height="112"/>
+  <rect class="c-batt c-card" x="864" y="-32" width="160" height="144"/>
+</svg>
+<div style="position:absolute;left:48px;right:48px;bottom:44px;max-width:860px">
+  <div style="font-family:var(--font-display);font-size:64px;line-height:.95;font-weight:600;letter-spacing:-0.04em;color:var(--ink)">HEMS designsystem</div>
+  <div style="margin-top:14px;font-family:var(--font-sans);font-size:14px;color:var(--ink-muted)">Dit hus i lommen. Liquid glass, en mørk scene og bevægelse der forklarer energien.</div>
+</div>
+</div>

@@ -1,0 +1,61 @@
+<!-- @dsCard group="HEMS-moduler" height=560 subtitle="Telefonen svæver og vipper med markøren. Tryk på widgets for at skifte skærm" -->
+<div id="wrap" style="position:relative;height:560px;overflow:hidden;background:var(--surface-50);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:32px 48px">
+  <div>
+    <div class="eyebrow h-muted">HEMS-appen</div>
+    <div class="display-l" style="margin-top:12px">Altid dit hus i lommen.</div>
+    <p class="body-l h-muted" style="max-width:400px">Se forbrug og produktion i realtid, og hvor meget du har sparet. Du kan styre alt, men du behøver det ikke.</p>
+    <div class="h-seg" role="group" aria-label="Skærm" style="margin-top:16px">
+      <span class="h-seg-ind" aria-hidden="true"></span>
+      <button aria-pressed="true" data-i="0">Overblik</button><button aria-pressed="false" data-i="1">Besparelse</button>
+    </div>
+  </div>
+  <div style="perspective:1200px;display:flex;justify-content:center">
+    <div id="phone" style="position:relative;width:250px;height:510px;border-radius:var(--radius-xl);background:var(--stage);color:var(--stage-ink);box-shadow:0 0 0 9px #1c1f25,0 0 0 10px #3a3f48,var(--shadow-float);overflow:hidden;transform-style:preserve-3d;transition:transform var(--dur-medium) var(--ease-out-expo);animation:float 6s var(--ease-in-out-soft) infinite alternate">
+      <div style="position:absolute;top:10px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:var(--radius-pill);background:#000;z-index:3"></div>
+      <div id="screens" style="display:flex;width:200%;height:100%;transition:transform var(--dur-short) var(--ease-out-expo)">
+        <div style="width:50%;padding:52px 14px 14px;display:grid;gap:10px;align-content:start">
+          <div class="caption" style="color:var(--stage-muted)">Godmorgen</div>
+          <div class="title" style="font-size:22px">Dit hjem nu</div>
+          <div class="h-glass h-glass--stage" style="padding:14px;border-radius:var(--radius-md)">
+            <div class="caption" style="color:var(--stage-muted)">Hjemmet bruger</div><div class="numeral" style="font-size:34px">1,2 kW</div>
+            <div style="height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden"><div style="width:68%;height:100%;background:var(--flow-solar)"></div></div>
+            <div class="caption" style="color:var(--stage-muted);margin-top:6px">68 % fra egne solceller</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="h-glass h-glass--stage" style="padding:12px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-solar)">Sol</div><div class="label">3,4 kW</div></div>
+            <div class="h-glass h-glass--stage" style="padding:12px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-battery)">Batteri</div><div class="label">82 %</div></div>
+            <div class="h-glass h-glass--stage" style="padding:12px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-heat)">Varmepumpe</div><div class="label">21,5 °C</div></div>
+            <div class="h-glass h-glass--stage" style="padding:12px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-ev)">Elbil</div><div class="label">Lader kl. 02</div></div>
+          </div>
+        </div>
+        <div style="width:50%;padding:52px 14px 14px;display:grid;gap:10px;align-content:start">
+          <div class="caption" style="color:var(--stage-muted)">I år</div>
+          <div class="title" style="font-size:22px">Din besparelse</div>
+          <div class="h-glass h-glass--stage" style="padding:14px;border-radius:var(--radius-md)">
+            <div class="numeral" style="font-size:40px;color:var(--success)">3.860 kr.</div>
+            <div class="caption" style="color:var(--stage-muted)">sparet og tjent siden januar</div>
+            <svg viewBox="0 0 200 70" style="width:100%;margin-top:10px" aria-hidden="true"><g fill="var(--flow-solar)">
+              <rect x="0" y="50" width="12" height="20" rx="3"/><rect x="17" y="44" width="12" height="26" rx="3"/><rect x="34" y="34" width="12" height="36" rx="3"/><rect x="51" y="22" width="12" height="48" rx="3"/><rect x="68" y="12" width="12" height="58" rx="3"/><rect x="85" y="6" width="12" height="64" rx="3"/><rect x="102" y="10" width="12" height="60" rx="3"/><rect x="119" y="18" width="12" height="52" rx="3"/><rect x="136" y="30" width="12" height="40" rx="3"/><rect x="153" y="40" width="12" height="30" rx="3"/><rect x="170" y="48" width="12" height="22" rx="3" opacity=".4"/><rect x="187" y="52" width="12" height="18" rx="3" opacity=".4"/></g></svg>
+          </div>
+          <div class="h-glass h-glass--stage" style="padding:12px;border-radius:var(--radius-md)"><div class="caption" style="color:var(--flow-grid)">Aflastet elnettet</div><div class="label">142 timer i spidslast</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@keyframes float{from{translate:0 -6px}to{translate:0 6px}}</style>
+<script>
+const wrap = document.getElementById('wrap'), phone = document.getElementById('phone');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+wrap.addEventListener('pointermove', e => { if (reduce) return; const r = wrap.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  phone.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 10}deg)`; });
+wrap.addEventListener('pointerleave', () => phone.style.transform = '');
+const seg = wrap.querySelector('.h-seg'), ind = seg.querySelector('.h-seg-ind');
+const place = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
+seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); place(b);
+  document.getElementById('screens').style.transform = `translateX(${-b.dataset.i * 50}%)`; }));
+requestAnimationFrame(() => place(seg.querySelector('[aria-pressed="true"]')));
+document.fonts && document.fonts.ready.then(() => place(seg.querySelector('[aria-pressed="true"]')));
+</script>

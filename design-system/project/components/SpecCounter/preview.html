@@ -1,0 +1,25 @@
+<!-- @dsCard group="HEMS-moduler" height=360 subtitle="Nøgletal der tæller op, når de kommer i syne. Klik for at afspille igen" -->
+<section id="s" style="background:var(--surface-0);padding:48px;min-height:360px;cursor:pointer" title="Klik for at afspille igen">
+  <div class="eyebrow h-muted">De sidste 5 år</div>
+  <div class="headline" style="margin-top:8px;max-width:640px">Sammen har HEMS-kunderne sparet</div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-top:40px;align-items:end">
+    <div><div class="numeral-xl"><span data-to="41" data-dec="0">0</span><span class="headline"> mio. kr.</span></div><div class="body h-muted">sparet på elregningen</div></div>
+    <div style="border-left:1px solid var(--line);padding-left:32px"><div class="numeral" data-to="18400" data-dec="0">0</div><div class="body h-muted">husstande med HEMS</div></div>
+    <div style="border-left:1px solid var(--line);padding-left:32px"><div class="numeral"><span data-to="2.3" data-dec="1">0</span> GWh</div><div class="body h-muted">flyttet væk fra spidslast</div></div>
+  </div>
+  <div class="caption h-muted" style="margin-top:32px">Eksempeltal i prototypen. Erstattes med NRGi's egne tal.</div>
+</section>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els = [...document.querySelectorAll('[data-to]')];
+const f = (n, d) => n.toLocaleString('da-DK', { minimumFractionDigits: d, maximumFractionDigits: d });
+function run() {
+  const t0 = performance.now(), dur = reduce ? 1 : 1400;
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  (function step(now) { const t = Math.min(1, (now - t0) / dur);
+    els.forEach(el => el.textContent = f(+el.dataset.to * ease(t), +el.dataset.dec));
+    if (t < 1) requestAnimationFrame(step); })(t0);
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .4 }).observe(document.getElementById('s'));
+document.getElementById('s').addEventListener('click', run);
+</script>

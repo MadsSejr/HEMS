@@ -1,0 +1,20 @@
+<!-- @dsCard group="Grundelementer" height=220 subtitle="Pille-knapper: primær, glas, ghost og link" -->
+<div style="display:grid;grid-template-columns:1fr 1fr;min-height:220px">
+  <div style="display:flex;flex-direction:column;gap:16px;justify-content:center;padding:32px;background:var(--surface-50)">
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="h-btn h-btn--primary" href="#">Få HEMS</a>
+      <a class="h-btn h-btn--glass" href="#">Se hvordan</a>
+      <a class="h-btn h-btn--ghost h-btn--sm" href="#">Sammenlign</a>
+    </div>
+    <a class="h-btn h-btn--link" href="#">Læs mere om husbatterier <span class="h-arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="h-stage" style="display:flex;flex-direction:column;gap:16px;justify-content:center;padding:32px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="h-btn h-btn--primary" href="#">Få HEMS</a>
+      <a class="h-btn h-btn--glass" href="#">Se filmen</a>
+      <a class="h-btn h-btn--ghost h-btn--sm" href="#">Sammenlign</a>
+    </div>
+    <span class="caption h-muted">På scenen bliver glas og ghost lyse.</span>
+  </div>
+</div>
+<script>document.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));</script>

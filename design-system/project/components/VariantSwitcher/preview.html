@@ -1,0 +1,60 @@
+<!-- @dsCard group="HEMS-moduler" height=560 subtitle="Vælg en pakke: scenen, enhederne og nøgletallene skifter med glidende overgang" -->
+<div class="h-stage" style="min-height:560px;padding:40px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center">
+  <div style="position:relative;height:420px">
+    <svg viewBox="0 0 420 420" style="width:100%;height:100%" aria-hidden="true">
+      <circle cx="210" cy="210" r="170" fill="none" stroke="rgba(255,255,255,.10)"/>
+      <circle cx="210" cy="210" r="110" fill="none" stroke="rgba(255,255,255,.08)"/>
+      <g transform="translate(210 210)"><rect x="-56" y="-56" width="112" height="112" rx="32" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.22)"/>
+        <path d="M-20 -6 L0 -24 L20 -6 L20 18 L-20 18 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>
+      <g id="dev"></g>
+    </svg>
+  </div>
+  <div>
+    <div class="h-seg" role="group" aria-label="Pakke"><span class="h-seg-ind" aria-hidden="true"></span>
+      <button aria-pressed="true" data-v="0">Basis</button><button aria-pressed="false" data-v="1">Plus</button><button aria-pressed="false" data-v="2">Total</button></div>
+    <div id="body" style="transition:opacity var(--dur-short) var(--ease-out-expo),transform var(--dur-short) var(--ease-out-expo)">
+      <div id="name" class="display-l" style="margin-top:24px"></div>
+      <p id="desc" class="lead h-muted" style="min-height:2.9em"></p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;border-top:1px solid rgba(255,255,255,.14);padding-top:24px">
+      <div><div class="numeral"><span id="n1">0</span></div><div class="body h-muted">enheder styret</div></div>
+      <div><div class="numeral"><span id="n2">0</span><span class="title"> kr.</span></div><div class="body h-muted">besparelse pr. år</div></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:32px"><a class="h-btn h-btn--primary" href="#">Vælg pakke</a><a class="h-btn h-btn--glass" href="#">Sammenlign</a></div>
+    <div class="caption h-muted" style="margin-top:16px">Eksempeltal og pakkenavne til prototypen.</div>
+  </div>
+</div>
+<script>
+const D = [
+  { k: 'heat', c: 'var(--flow-heat)', l: 'Varmepumpe', a: -90 }, { k: 'solar', c: 'var(--flow-solar)', l: 'Solceller', a: -18 },
+  { k: 'batt', c: 'var(--flow-battery)', l: 'Husbatteri', a: 54 }, { k: 'ev', c: 'var(--flow-ev)', l: 'Ladeboks', a: 126 }, { k: 'grid', c: 'var(--flow-grid)', l: 'Fleksmarked', a: 198 }];
+const V = [
+  { n: 'HEMS Basis', d: 'Appen og intelligent styring af din varmepumpe.', on: ['heat'], s: 2400 },
+  { n: 'HEMS Plus', d: 'Solceller og husbatteri, der arbejder sammen med varmepumpen.', on: ['heat', 'solar', 'batt'], s: 7900 },
+  { n: 'HEMS Total', d: 'Hele hjemmet, inklusive ladeboks og salg af fleksibilitet til elnettet.', on: ['heat', 'solar', 'batt', 'ev', 'grid'], s: 11600 }];
+const NS = 'http://www.w3.org/2000/svg', g = document.getElementById('dev'), nodes = {};
+D.forEach(d => { const r = d.a * Math.PI / 180, x = 210 + Math.cos(r) * 170, y = 210 + Math.sin(r) * 170;
+  const n = document.createElementNS(NS, 'g'); n.style.transition = 'opacity var(--dur-medium) var(--ease-out-expo), transform var(--dur-medium) var(--ease-spring)';
+  n.style.transformOrigin = `${x}px ${y}px`;
+  n.innerHTML = `<line x1="210" y1="210" x2="${x}" y2="${y}" stroke="${d.c}" stroke-opacity=".5" stroke-dasharray="3 7"/><circle cx="${x}" cy="${y}" r="26" fill="var(--stage-raised)" stroke="${d.c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="${d.c}"/><text x="${x}" y="${y + (y > 210 ? 48 : -38)}" text-anchor="middle" fill="var(--stage-ink)" font-size="14" font-weight="600" font-family="var(--font-sans)">${d.l}</text>`;
+  g.appendChild(n); nodes[d.k] = n; });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => Math.round(n).toLocaleString('da-DK');
+let cur = { a: 0, b: 0 };
+function count(to) { const from = { ...cur }, t0 = performance.now(), dur = reduce ? 1 : 900;
+  (function st(now) { const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+    cur = { a: from.a + (to.a - from.a) * e, b: from.b + (to.b - from.b) * e };
+    document.getElementById('n1').textContent = fmt(cur.a); document.getElementById('n2').textContent = fmt(cur.b);
+    if (t < 1) requestAnimationFrame(st); })(t0); }
+function show(i) { const v = V[i], body = document.getElementById('body');
+  body.style.opacity = 0; body.style.transform = 'translateY(8px)';
+  setTimeout(() => { document.getElementById('name').textContent = v.n; document.getElementById('desc').textContent = v.d; body.style.opacity = 1; body.style.transform = ''; }, 160);
+  D.forEach(d => { const on = v.on.includes(d.k); nodes[d.k].style.opacity = on ? 1 : .12; nodes[d.k].style.transform = on ? 'scale(1)' : 'scale(.8)'; });
+  count({ a: v.on.length, b: v.s }); }
+const seg = document.querySelector('.h-seg'), ind = seg.querySelector('.h-seg-ind');
+const place = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
+seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); place(b); show(+b.dataset.v); }));
+requestAnimationFrame(() => place(seg.querySelector('[aria-pressed="true"]'))); document.fonts && document.fonts.ready.then(() => place(seg.querySelector('[aria-pressed="true"]')));
+document.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+show(0);
+</script>

@@ -1,0 +1,85 @@
+<!-- @dsCard group="HEMS-moduler" height=600 subtitle="Hjemmets energi i realtid. Skift tidspunkt og se strømmen ændre retning" -->
+<div class="h-stage" style="min-height:600px;padding:32px 32px 24px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow h-muted">Sådan flyder energien</div>
+      <div id="msg" class="headline" style="margin-top:8px;transition:opacity var(--dur-short) var(--ease-out-expo)">Solen dækker huset og sælger resten.</div>
+    </div>
+    <div class="h-seg" role="group" aria-label="Tidspunkt">
+      <span class="h-seg-ind" aria-hidden="true"></span>
+      <button aria-pressed="true" data-s="noon">Middag</button>
+      <button aria-pressed="false" data-s="eve">Aften</button>
+      <button aria-pressed="false" data-s="night">Nat</button>
+    </div>
+  </div>
+  <svg id="svg" viewBox="0 0 900 400" role="img" aria-label="Energiflow mellem solceller, husbatteri, varmepumpe, ladeboks, elnet og hjem" style="width:100%;height:auto;flex:1">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <g id="edges"></g><g id="nodes"></g>
+  </svg>
+  <div class="caption h-muted">Eksempeltal til prototype. Faktisk produktion og besparelse afhænger af hus og forbrug.</div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const hub = { x: 450, y: 200 };
+const nodes = {
+  solar:  { x: 150, y: 80,  label: 'Solceller',  color: 'var(--flow-solar)' },
+  batt:   { x: 150, y: 320, label: 'Husbatteri', color: 'var(--flow-battery)' },
+  heat:   { x: 750, y: 80,  label: 'Varmepumpe', color: 'var(--flow-heat)' },
+  ev:     { x: 750, y: 320, label: 'Ladeboks',   color: 'var(--flow-ev)' },
+  grid:   { x: 450, y: 30,  label: 'Elnettet',   color: 'var(--flow-grid)' }
+};
+// kW > 0: strøm ind i hjemmet; kW < 0: strøm ud af hjemmet til enheden
+const S = {
+  noon:  { msg: 'Solen dækker huset og sælger resten.', home: '0,4 kW', v: { solar: 5.8, batt: -2.0, heat: -0.9, ev: 0, grid: -2.5 }, note: { grid: 'Sælger', batt: 'Lader' } },
+  eve:   { msg: 'Batteriet tager spidslasten. Nettet aflastes.', home: '1,5 kW', v: { solar: 0.3, batt: 2.4, heat: -1.2, ev: 0, grid: 0 }, note: { grid: 'Aflastet', batt: 'Afgiver', ev: 'Venter' } },
+  night: { msg: 'Elbilen lader, når strømmen er billigst.', home: '0,3 kW', v: { solar: 0, batt: 0, heat: -1.0, ev: -7.4, grid: 8.7 }, note: { grid: 'Køber billigt', ev: 'Lader' } }
+};
+const fmt = n => Math.abs(n).toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kW';
+const E = {}, edgesG = document.getElementById('edges'), nodesG = document.getElementById('nodes');
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+for (const [k, n] of Object.entries(nodes)) {
+  const d = `M${n.x} ${n.y} C ${n.x + (hub.x - n.x) * .5} ${n.y}, ${hub.x - (hub.x - n.x) * .3} ${hub.y}, ${hub.x} ${hub.y}`;
+  el('path', { d, fill: 'none', stroke: 'rgba(255,255,255,.10)', 'stroke-width': 2 }, edgesG);
+  const glow = el('path', { d, fill: 'none', stroke: n.color, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '2 16', filter: 'url(#glow)', opacity: .7 }, edgesG);
+  const dash = el('path', { d, fill: 'none', stroke: n.color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 16' }, edgesG);
+  const g = el('g', { transform: `translate(${n.x} ${n.y})` }, nodesG);
+  el('circle', { r: 30, fill: 'var(--stage-raised)', stroke: n.color, 'stroke-width': 2 }, g);
+  el('circle', { r: 6, fill: n.color }, g);
+  const below = n.y > hub.y || k === 'grid' ? 1 : -1;
+  const lx = k === 'grid' ? 50 : 0, anchor = k === 'grid' ? 'start' : 'middle', ty = k === 'grid' ? -4 : (below > 0 ? 52 : -60);
+  const t1 = el('text', { x: lx, y: ty, 'text-anchor': anchor, fill: 'var(--stage-ink)', 'font-size': 15, 'font-weight': 600, 'font-family': 'var(--font-sans)' }, g); t1.textContent = n.label;
+  const t2 = el('text', { x: lx, y: ty + 20, 'text-anchor': anchor, fill: 'var(--stage-muted)', 'font-size': 14, 'font-family': 'var(--font-sans)' }, g);
+  E[k] = { glow, dash, t2, off: 0, speed: 0 };
+}
+const hg = el('g', { transform: `translate(${hub.x} ${hub.y})` }, nodesG);
+el('rect', { x: -70, y: -46, width: 140, height: 92, rx: 22, fill: 'rgba(255,255,255,.08)', stroke: 'rgba(255,255,255,.22)' }, hg);
+el('path', { d: 'M-16 -8 L0 -22 L16 -8 L16 10 L-16 10 Z', fill: 'none', stroke: 'var(--stage-ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, hg);
+const ht = el('text', { y: 32, 'text-anchor': 'middle', fill: 'var(--stage-ink)', 'font-size': 14, 'font-weight': 600, 'font-family': 'var(--font-sans)' }, hg);
+
+function setScenario(key) {
+  const s = S[key];
+  const msg = document.getElementById('msg'); msg.style.opacity = 0;
+  setTimeout(() => { msg.textContent = s.msg; msg.style.opacity = 1; }, 160);
+  ht.textContent = 'Hjem ' + s.home;
+  for (const k in E) {
+    const v = s.v[k], e = E[k];
+    e.speed = v === 0 ? 0 : Math.sign(v) * (0.4 + Math.abs(v) * 0.35); // positiv = strømmen løber mod hjemmet
+    const op = v === 0 ? .15 : 1;
+    e.dash.style.transition = e.glow.style.transition = 'opacity var(--dur-short) var(--ease-out-expo)';
+    e.dash.style.opacity = op; e.glow.style.opacity = v === 0 ? 0 : .7;
+    e.t2.textContent = (s.note[k] ? s.note[k] + ' · ' : '') + (v === 0 ? '0 kW' : fmt(v));
+  }
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick() { for (const k in E) { const e = E[k]; e.off -= e.speed; e.dash.setAttribute('stroke-dashoffset', e.off); e.glow.setAttribute('stroke-dashoffset', e.off); } if (!reduce) requestAnimationFrame(tick); }
+tick();
+
+const seg = document.querySelector('.h-seg'), ind = seg.querySelector('.h-seg-ind');
+function place(b) { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; }
+seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); place(b); setScenario(b.dataset.s);
+}));
+requestAnimationFrame(() => place(seg.querySelector('[aria-pressed="true"]')));
+document.fonts && document.fonts.ready.then(() => place(seg.querySelector('[aria-pressed="true"]')));
+setScenario('noon');
+</script>
