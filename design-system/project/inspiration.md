@@ -30,6 +30,17 @@ Tre brands sælger dyre, teknologiske produkter med en digital oplevelse, der f�
 | Mørke og lyse kapitler skifter | Rytme gennem en lang side. | ScrollHero akt 3, ParallaxReveal |
 | Bæredygtighed som fakta, ikke pynt | Konkrete tal skaber tillid. | SpecCounter, `caption` med kilde |
 
+## Referencer fra energibranchen
+
+Fire billeder fra andre aktører, som viser retningen. De bruges kun som reference og indgår ikke i systemet.
+
+| Reference | Det tager vi | Det lader vi være |
+| --- | --- | --- |
+| Hus set lige oppefra med glaskort for sol, batteri, hjem og net, og stiplede linjer der viser strømmen | Hele grebet: et rigtigt hjem oppefra, små datakort ved hver enhed, strøm der flyder. Det er HomeVisualizer. | Gul og orange linjer, tung kantet UI. |
+| Gennemskåret hus ved siden af en app, der viser samme hus | At hus og app hænger sammen visuelt. | 3D-gennemskæringen, som føles som en rendering. |
+| Hus i skumring med glødende flowlinjer og ikoner | Aftenlys og glødende linjer, der gør strømmen synlig. | Ikoner i cirkler overalt; vi bruger labels. |
+| App med nøgletal øverst, hus i midten og grafer nederst | Tre lag i appen: tal, hjem, udvikling. Det er AppTour. | Små grafer, der er svære at læse. |
+
 ## Hvad vi bevidst ikke tager med
 
 - Lange autoplay-videoer, der blokerer indholdet.

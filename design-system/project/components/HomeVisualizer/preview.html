@@ -1,0 +1,154 @@
+<!-- @dsCard group="NRGi Smart: behov og løsning" height=760 subtitle="Fortæl hvad du har, og hvad du er interesseret i. Upload dit eget luftfoto" -->
+<div id="hv" class="h-stage" style="position:relative;min-height:760px;padding:32px;display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
+  <div>
+    <div class="eyebrow h-muted">Fortæl os om dine behov</div>
+    <div class="headline" style="margin-top:8px">Byg dit hjem med NRGi Smart</div>
+    <div style="display:grid;gap:12px;margin-top:20px">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="label h-muted" style="width:190px;white-space:nowrap">Det har jeg i dag</span><span id="have" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="label h-muted" style="width:190px;white-space:nowrap">Det er jeg interesseret i</span><span id="want" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+    </div>
+
+    <div id="map" style="position:relative;margin-top:20px;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--stage-raised) center/cover no-repeat">
+      <svg id="ph" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+        <rect width="1000" height="625" fill="#26302a"/>
+        <rect x="880" y="0" width="120" height="625" fill="#3a3d42"/><line x1="940" y1="0" x2="940" y2="625" stroke="#6b6f76" stroke-width="3" stroke-dasharray="24 18"/>
+        <rect x="600" y="430" width="280" height="110" fill="#4a4d52"/>
+        <rect x="40" y="30" width="820" height="560" rx="18" fill="none" stroke="#1c241f" stroke-width="22"/>
+        <rect x="250" y="420" width="140" height="80" rx="6" fill="#55504a"/>
+        <g><polygon points="300,120 700,120 700,400 300,400" fill="#3b3f46"/><polygon points="300,120 700,120 620,260 380,260" fill="#4a4f57"/>
+          <polygon points="380,260 620,260 700,400 300,400" fill="#33373d"/><line x1="380" y1="260" x2="620" y2="260" stroke="#5c626b" stroke-width="4"/>
+          <rect x="560" y="300" width="130" height="100" fill="#2f3338"/></g>
+      </svg>
+      <div id="phLabel" class="caption" style="position:absolute;left:16px;top:16px;padding:6px 10px;border-radius:var(--radius-xs);background:var(--glass-stage);border:1px solid var(--glass-stage-stroke);color:var(--stage-ink)">Pladsholder: upload et luftfoto af hjemmet set oppefra</div>
+      <label class="h-btn h-btn--glass h-btn--sm" style="position:absolute;right:16px;top:16px;z-index:3">Upload foto<input id="file" type="file" accept="image/*" hidden></label>
+      <svg id="flows" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
+      <div id="pins" style="position:absolute;inset:0"></div>
+    </div>
+  </div>
+
+  <aside class="h-glass h-glass--stage" style="padding:24px;position:sticky;top:0">
+    <div class="eyebrow h-muted">Din løsning</div>
+    <div id="sumTitle" class="title" style="margin-top:8px">Vælg det, der passer til dit hjem</div>
+    <div id="sum" class="body" style="margin-top:16px;display:grid;gap:16px"></div>
+    <div style="display:grid;gap:10px;margin-top:24px">
+      <a class="h-btn h-btn--primary" href="#" id="explore" style="justify-content:center">Udforsk dine muligheder</a>
+      <button class="h-btn h-btn--glass" id="save" style="justify-content:center">Gem i Mit Energi</button>
+      <a class="caption" href="#" style="color:var(--stage-muted);text-align:center;margin-top:4px">Bliv ringet op om den samlede løsning</a>
+    </div>
+  </aside>
+
+  <div class="h-sheet-backdrop" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="h-sheet">
+      <div id="form">
+        <div class="eyebrow h-muted">Mit Energi</div>
+        <div id="sheetT" class="title" style="margin-top:8px">Gem din løsning</div>
+        <p class="body h-muted">Så kan du komme tilbage til den og se, hvad NRGi Smart kan med dit hjem.</p>
+        <button class="h-btn h-mitid" id="mitid">Log ind med MitID</button>
+        <div class="caption h-muted" style="text-align:center;margin:16px 0">eller med e-mail</div>
+        <div style="display:grid;gap:10px"><input class="h-input" placeholder="Navn" aria-label="Navn"><input class="h-input" type="email" placeholder="E-mail" aria-label="E-mail">
+          <button class="h-btn h-btn--primary" id="doSave" style="justify-content:center">Gem løsning</button></div>
+      </div>
+      <div id="done" hidden>
+        <div class="title">Din løsning er gemt</div>
+        <p class="body h-muted">Du finder den i Mit Energi. Vi har sendt et link til din e-mail.</p>
+        <button class="h-btn h-btn--ghost" id="close">Luk</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* Faste pladser i procent af billedet. Justér dem, når et rigtigt foto er sat ind. */
+const HOME = { x: 50, y: 42 };
+const P = {
+  solar:   { name: 'Solceller',  read: 'Læs mere om solceller',   color: 'var(--flow-solar)',   x: 50, y: 22, card: [-8, -30], dir: 1,  live: '3,7 kW', liveSub: 'producerer nu',  pitch: 'Lav din egen strøm på taget' },
+  battery: { name: 'Husbatteri', read: 'Læs mere om husbatterier', color: 'var(--flow-battery)', x: 27, y: 66, card: [-24, 4],  dir: -1, live: '82 %',   liveSub: 'opladet',        pitch: 'Gem solstrømmen til aftenen' },
+  heat:    { name: 'Varmepumpe', read: 'Læs mere om varmepumper',  color: 'var(--flow-heat)',   x: 72, y: 46, card: [4, -16],  dir: -1, live: '1,1 kW', liveSub: '21,5 °C inde',   pitch: 'Varme når strømmen er billigst' },
+  ev:      { name: 'Ladeboks',   read: 'Læs mere om ladebokse',    color: 'var(--flow-ev)',     x: 74, y: 77, card: [-4, 6],   dir: -1, live: '7,4 kW', liveSub: 'lader bilen',    pitch: 'Lad bilen i de billige timer' }
+};
+const GRID = { x: 94, y: 30 };
+const state = { solar: 'have', battery: 'none', heat: 'none', ev: 'want' };
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+
+function chips() {
+  for (const kind of ['have', 'want']) {
+    const box = $(kind); box.innerHTML = '';
+    for (const [k, p] of Object.entries(P)) {
+      const b = document.createElement('button');
+      b.className = 'h-chip' + (kind === 'want' ? ' h-chip--want' : '');
+      b.setAttribute('aria-pressed', state[k] === kind);
+      b.innerHTML = `<span class="h-dot" style="color:${p.color}"></span>${p.name}`;
+      b.onclick = () => { state[k] = state[k] === kind ? 'none' : kind; render(); };
+      box.appendChild(b);
+    }
+  }
+}
+function path(a, b) { const X = v => v * 10, Y = v => v * 6.25; return `M${X(a.x)} ${Y(a.y)} L${X(a.x)} ${Y(b.y)} L${X(b.x)} ${Y(b.y)}`; }
+function render() {
+  chips();
+  const fl = $('flows'), pins = $('pins'); fl.innerHTML = ''; pins.innerHTML = '';
+  const add = (tag, attrs, parent = fl) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  // elnettet er altid med
+  const anyHave = Object.values(state).includes('have');
+  add('path', { d: path(GRID, HOME), fill: 'none', stroke: 'var(--flow-grid)', 'stroke-width': 3, 'stroke-dasharray': '4 8', 'stroke-linecap': 'round', class: 'flow ' + (state.solar === 'have' ? 'out' : 'in') });
+  for (const [k, p] of Object.entries(P)) {
+    const s = state[k]; if (s === 'none') continue;
+    const reverse = p.dir === -1;
+    add('path', { d: reverse ? path(HOME, p) : path(p, HOME), fill: 'none', stroke: p.color, 'stroke-width': s === 'have' ? 3.5 : 2, 'stroke-linecap': 'round',
+      'stroke-dasharray': s === 'have' ? '4 8' : '3 9', opacity: s === 'have' ? 1 : .55, class: 'flow in' });
+  }
+  const pin = (x, y, html, cls = '') => { const d = document.createElement('div'); d.className = 'pin ' + cls; d.style.left = x + '%'; d.style.top = y + '%'; d.innerHTML = html; pins.appendChild(d); return d; };
+  pin(HOME.x, HOME.y, `<div class="dotc" style="--c:var(--stage-ink)"><svg viewBox="-12 -12 24 24" width="18"><path d="M-8 -1 L0 -8 L8 -1 L8 7 L-8 7 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>`);
+  pin(GRID.x, GRID.y, `<div class="dotc" style="--c:var(--flow-grid)"></div><div class="card" style="right:-12px;left:auto;top:26px;min-width:120px"><span class="k" style="color:var(--flow-grid)">Elnettet</span><span class="v">${state.solar === 'have' ? 'Sælger 2,1 kW' : 'Køber 0,8 kW'}</span></div>`);
+  for (const [k, p] of Object.entries(P)) {
+    const s = state[k]; if (s === 'none') continue;
+    const card = s === 'have'
+      ? `<span class="k" style="color:${p.color}">${p.name}</span><span class="v">${p.live}</span><span class="s">${p.liveSub}</span>`
+      : `<span class="k" style="color:${p.color}">${p.name} <em>Forslag</em></span><span class="s" style="color:var(--stage-ink)">${p.pitch}</span>`;
+    const el = pin(p.x, p.y, `<div class="dotc ${s}" style="--c:${p.color}"></div><div class="card ${s}" style="left:${p.card[0] >= 0 ? 22 : 'auto'}px;right:${p.card[0] < 0 ? '22px' : 'auto'};top:${p.card[1]}px">${card}</div>`, s);
+    requestAnimationFrame(() => el.classList.add('in'));
+  }
+  summary();
+}
+function summary() {
+  const has = Object.keys(P).filter(k => state[k] === 'have'), want = Object.keys(P).filter(k => state[k] === 'want');
+  const names = ks => ks.map(k => P[k].name.toLowerCase()).join(', ');
+  const tips = [];
+  if (want.includes('ev') && state.solar === 'none') tips.push('Med solceller kan du lade bilen på din egen strøm.');
+  if ((has.includes('solar') || want.includes('solar')) && state.battery === 'none') tips.push('Et husbatteri gemmer solstrømmen til aftenen, hvor strømmen er dyrest.');
+  if (state.heat !== 'none') tips.push('NRGi Smart kører varmepumpen, når strømmen er billigst, uden at du mærker det.');
+  if (has.length + want.length >= 2) tips.push('Flere enheder giver mere fleksibilitet, som NRGi Smart kan sælge til elnettet for dig.');
+  $('sumTitle').textContent = has.length + want.length ? 'Sådan ser dit hjem ud' : 'Vælg det, der passer til dit hjem';
+  $('sum').innerHTML =
+    (has.length ? `<div><div class="caption h-muted">Har i dag</div><div>${names(has)}</div></div>` : '') +
+    (want.length ? `<div><div class="caption h-muted">Interesseret i</div><div>${names(want)}</div></div>` : '') +
+    (tips.length ? `<div style="display:grid;gap:8px">${tips.slice(0, 2).map(t => `<div class="caption" style="padding:10px 12px;border-radius:var(--radius-sm);background:rgba(255,255,255,.06);color:var(--stage-ink)">${t}</div>`).join('')}</div>` : '') +
+    (want.length ? `<div style="display:grid;gap:6px">${want.map(k => `<a class="h-btn h-btn--link" href="#" style="color:var(--stage-ink)">${P[k].read} <span class="h-arrow" aria-hidden="true">→</span></a>`).join('')}</div>` : '');
+}
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; $('map').style.backgroundImage = `url(${URL.createObjectURL(f)})`; $('ph').style.display = 'none'; $('phLabel').style.display = 'none'; };
+$('save').onclick = () => { $('sheet').classList.add('is-open'); $('form').hidden = false; $('done').hidden = true; };
+const fin = () => { $('form').hidden = true; $('done').hidden = false; };
+$('mitid').onclick = fin; $('doSave').onclick = fin;
+$('close').onclick = () => $('sheet').classList.remove('is-open');
+$('sheet').onclick = e => { if (e.target.id === 'sheet') $('sheet').classList.remove('is-open'); };
+document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+render();
+</script>
+<style>
+#hv .pin { position: absolute; width: 0; height: 0; opacity: 0; transform: scale(.6); transition: opacity var(--dur-short) var(--ease-out-expo), transform var(--dur-short) var(--ease-spring); }
+#hv .pin.in, #hv .pin:not(.have):not(.want) { opacity: 1; transform: none; }
+#hv .dotc { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--stage-ink);
+  background: var(--stage-raised); box-shadow: 0 0 0 2px var(--c), 0 0 24px var(--c); }
+#hv .dotc.have::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+#hv .dotc.want { background: rgba(5,6,8,.6); box-shadow: none; outline: 2px dashed var(--c); outline-offset: -2px; }
+#hv .card { position: absolute; display: grid; gap: 2px; min-width: 132px; max-width: 180px; padding: 10px 12px; border-radius: var(--radius-sm); white-space: normal;
+  background: rgba(10,12,16,.62); backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass)); border: 1px solid var(--glass-stage-stroke); color: var(--stage-ink); }
+#hv .card.want { border-style: dashed; }
+#hv .card .k { font: 600 11px/1.2 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; }
+#hv .card .k em { font-style: normal; color: var(--stage-muted); letter-spacing: .06em; }
+#hv .card .v { font: 600 22px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+#hv .card .s { font: 400 12px/1.35 var(--font-sans); color: var(--stage-muted); }
+#hv .flow { animation: flow 1.4s linear infinite; }
+#hv .flow.out { animation-direction: reverse; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { #hv .flow { animation: none; } }
+</style>

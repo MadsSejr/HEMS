@@ -1,0 +1,71 @@
+<!-- @dsCard group="Hero og fortælling" height=620 subtitle="Scroll i feltet: vi zoomer ind i appen og navigerer rundt i den" -->
+<div id="sc" class="h-scroller" style="height:620px">
+  <div id="track" style="height:3200px;position:relative">
+    <div style="position:sticky;top:0;height:620px;overflow:hidden;background:var(--surface-50);display:grid;grid-template-columns:1fr 1fr;align-items:center">
+      <div style="padding:0 48px;position:relative;height:260px">
+        <div class="eyebrow" style="color:var(--brand)">NRGi Smart-appen</div>
+        <div id="steps" style="position:relative;margin-top:12px"></div>
+      </div>
+      <div style="display:grid;place-items:center">
+        <div id="phone" style="position:relative;width:270px;height:550px;border-radius:var(--radius-xl);background:var(--stage);color:var(--stage-ink);box-shadow:0 0 0 9px #1c1f25,0 0 0 10px #3a3f48,var(--shadow-float);overflow:hidden;transform-origin:50% 50%">
+          <div style="position:absolute;top:10px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:var(--radius-pill);background:#000;z-index:3"></div>
+          <div id="screens" style="position:absolute;inset:0 0 64px"></div>
+          <nav id="tabs" style="position:absolute;left:10px;right:10px;bottom:10px;height:52px;border-radius:var(--radius-pill);display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)"></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+#steps .st { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(20px); transition: opacity var(--dur-short) var(--ease-out-expo), transform var(--dur-short) var(--ease-out-expo); }
+#steps .st.on { opacity: 1; transform: none; }
+#screens .scr { position: absolute; inset: 0; padding: 48px 14px 10px; display: grid; gap: 10px; align-content: start; opacity: 0; transform: translateX(24px); transition: opacity var(--dur-short) var(--ease-out-expo), transform var(--dur-short) var(--ease-out-expo); }
+#screens .scr.on { opacity: 1; transform: none; }
+#screens .w { padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+#screens .c { font: 400 12px/1.35 var(--font-sans); color: var(--stage-muted); }
+#screens .hi { box-shadow: 0 0 0 2px var(--brand); }
+#tabs button { flex: 1; border: 0; background: none; color: var(--stage-muted); font: 500 11px/1 var(--font-sans); border-radius: var(--radius-pill); cursor: pointer; transition: background var(--dur-short) var(--ease-out-expo), color var(--dur-short) var(--ease-out-expo); }
+#tabs button.on { background: rgba(255,255,255,.16); color: var(--stage-ink); }
+</style>
+<script>
+const T = [
+  { tab: 'Hjem', h: 'Hele dit hjem på én skærm.', p: 'Se med det samme, hvad du producerer, bruger og gemmer.',
+    s: `<div class="c">Godmorgen</div><div class="title" style="font-size:22px">Dit hjem nu</div>
+      <div class="w hi"><div class="c">Hjemmet bruger</div><div class="numeral" style="font-size:34px">1,2 kW</div><div class="c">68 % fra egne solceller</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="w"><div class="c" style="color:var(--flow-solar)">Sol</div><div class="label">3,4 kW</div></div><div class="w"><div class="c" style="color:var(--flow-battery)">Batteri</div><div class="label">82 %</div></div>
+      <div class="w"><div class="c" style="color:var(--flow-heat)">Varmepumpe</div><div class="label">21,5 °C</div></div><div class="w"><div class="c" style="color:var(--flow-ev)">Elbil</div><div class="label">64 %</div></div></div>` },
+  { tab: 'Enheder', h: 'Styr det hele. Eller lad være.', p: 'Varmepumpen skruer ned, når strømmen er dyr. Du kan altid tage over.',
+    s: `<div class="c">Enheder</div><div class="title" style="font-size:22px">Varmepumpe</div>
+      <div class="w"><div class="c">Indetemperatur</div><div class="numeral" style="font-size:40px">21,5 °C</div>
+      <div style="display:flex;gap:8px;margin-top:8px"><span class="w" style="padding:6px 12px">−</span><span class="w" style="padding:6px 12px">+</span></div></div>
+      <div class="w hi"><div class="label">Smart drift er slået til</div><div class="c">Forvarmer huset kl. 14 før prisen stiger kl. 17</div></div>
+      <div class="w"><div class="c">Plan i dag</div><svg viewBox="0 0 200 40" style="width:100%"><g fill="var(--flow-heat)"><rect x="0" y="10" width="40" height="30" rx="4"/><rect x="45" y="18" width="40" height="22" rx="4"/><rect x="90" y="4" width="40" height="36" rx="4"/><rect x="135" y="30" width="30" height="10" rx="4" opacity=".4"/><rect x="170" y="22" width="30" height="18" rx="4"/></g></svg></div>` },
+  { tab: 'Indtjening', h: 'Dit hjem tjener penge.', p: 'Foran måleren sælger NRGi Smart dit hjems fleksibilitet til elnettet, når nettet har brug for den.',
+    s: `<div class="c">Foran måleren</div><div class="title" style="font-size:22px">Indtjening</div>
+      <div class="w hi"><div class="c">Tjent i år</div><div class="numeral" style="font-size:38px;color:var(--success)">860 kr.</div><div class="c">på salg af fleksibilitet</div></div>
+      <div class="w"><div class="label">I går kl. 18.05</div><div class="c">Batteriet hjalp elnettet i 25 min. Du tjente 4,20 kr.</div></div>
+      <div class="w"><div class="label">Fredag kl. 07.40</div><div class="c">Varmepumpen holdt pause i 15 min. Du tjente 2,10 kr.</div></div>` },
+  { tab: 'Besparelse', h: 'Se hvad du har sparet.', p: 'Bag måleren bruger du din egen strøm og flytter forbruget til de billigste timer.',
+    s: `<div class="c">Bag måleren</div><div class="title" style="font-size:22px">Besparelse</div>
+      <div class="w hi"><div class="c">Sparet i år</div><div class="numeral" style="font-size:38px;color:var(--success)">3.860 kr.</div></div>
+      <div class="w"><svg viewBox="0 0 200 80" style="width:100%"><g fill="var(--flow-solar)"><rect x="0" y="56" width="12" height="24" rx="3"/><rect x="17" y="48" width="12" height="32" rx="3"/><rect x="34" y="36" width="12" height="44" rx="3"/><rect x="51" y="24" width="12" height="56" rx="3"/><rect x="68" y="12" width="12" height="68" rx="3"/><rect x="85" y="6" width="12" height="74" rx="3"/><rect x="102" y="10" width="12" height="70" rx="3"/><rect x="119" y="20" width="12" height="60" rx="3"/><rect x="136" y="32" width="12" height="48" rx="3"/><rect x="153" y="44" width="12" height="36" rx="3"/><rect x="170" y="52" width="12" height="28" rx="3" opacity=".4"/><rect x="187" y="58" width="12" height="22" rx="3" opacity=".4"/></g></svg><div class="c">Måned for måned</div></div>` }];
+const $ = id => document.getElementById(id);
+T.forEach((t, i) => {
+  const st = document.createElement('div'); st.className = 'st'; st.innerHTML = `<div class="display-l">${t.h}</div><p class="body-l h-muted" style="max-width:420px">${t.p}</p>`; $('steps').appendChild(st);
+  const sc = document.createElement('div'); sc.className = 'scr'; sc.innerHTML = t.s; $('screens').appendChild(sc);
+  const b = document.createElement('button'); b.textContent = t.tab; b.onclick = () => { const s = $('sc'), max = $('track').offsetHeight - s.clientHeight; s.scrollTo({ top: max * (0.22 + i * 0.19 + 0.05), behavior: 'smooth' }); }; $('tabs').appendChild(b);
+});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => 1 - Math.pow(1 - t, 3);
+let last = -1;
+function render() {
+  const s = $('sc'), p = clamp(s.scrollTop / ($('track').offsetHeight - s.clientHeight));
+  const zin = ease(clamp(p / 0.2)), zout = ease(clamp((p - 0.88) / 0.12));
+  const scale = reduce ? 1 : 0.62 + zin * 0.36 - zout * 0.22, rot = reduce ? 0 : (1 - zin) * -14;
+  $('phone').style.transform = `perspective(1400px) rotateY(${rot}deg) scale(${scale})`;
+  const i = Math.min(T.length - 1, Math.max(0, Math.floor((p - 0.2) / 0.17)));
+  if (i !== last) { last = i; [...$('steps').children].forEach((e, j) => e.classList.toggle('on', j === i));
+    [...$('screens').children].forEach((e, j) => e.classList.toggle('on', j === i)); [...$('tabs').children].forEach((e, j) => e.classList.toggle('on', j === i)); }
+}
+$('sc').addEventListener('scroll', () => requestAnimationFrame(render), { passive: true }); render();
+</script>

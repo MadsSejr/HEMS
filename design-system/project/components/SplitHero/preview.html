@@ -1,0 +1,51 @@
+<!-- @dsCard group="Hero og fortælling" height=560 subtitle="Heroen fra wireframen: løfte og CTA til venstre, tre levende glimt af NRGi Smart til højre" -->
+<section style="display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;min-height:560px;padding:48px;background:var(--surface-0)">
+  <div class="h-reveal" id="txt">
+    <div class="eyebrow" style="color:var(--brand)">NRGi Smart</div>
+    <h1 class="display-l" style="margin:12px 0 0">Dit hjem i lommen med NRGi Smart</h1>
+    <p class="lead h-muted" style="max-width:460px">Vi hjælper dig og sørger for, at du altid har samlet dine aktiver ét sted.</p>
+    <div style="display:flex;gap:12px;margin-top:28px"><a class="h-btn h-btn--primary" href="#">Fortæl os om dine behov</a><a class="h-btn h-btn--ghost" href="#">Se appen</a></div>
+  </div>
+  <div id="stage" class="h-stage" style="position:relative;height:460px;border-radius:var(--radius-xl);overflow:hidden">
+    <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(600px circle at 70% 20%,rgba(94,230,192,.18),transparent 60%)"></div>
+    <div id="slides"></div>
+    <div style="position:absolute;left:24px;right:24px;bottom:20px;display:flex;gap:8px" role="tablist" aria-label="Glimt" id="dots"></div>
+  </div>
+</section>
+<style>
+#stage .sl { position: absolute; inset: 28px 28px 64px; display: grid; place-items: center; opacity: 0; transform: translateY(24px) scale(.97); transition: opacity var(--dur-medium) var(--ease-out-expo), transform var(--dur-medium) var(--ease-out-expo); }
+#stage .sl.on { opacity: 1; transform: none; }
+#stage .tab { flex: 1; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: var(--stage-muted); font: 500 13px/1.2 var(--font-sans); }
+#stage .tab i { display: block; height: 3px; margin-bottom: 8px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+#stage .tab i b { display: block; height: 100%; width: 0; background: var(--stage-ink); }
+#stage .tab[aria-selected="true"] { color: var(--stage-ink); }
+</style>
+<script>
+const S = [
+  { t: 'Dit hjem oppefra', h: `<div class="h-glass h-glass--stage" style="width:100%;height:100%;border-radius:var(--radius-lg);display:grid;place-items:center;position:relative">
+      <div class="h-slot" style="position:absolute;inset:12px;border-radius:var(--radius-md);background:#26302a"><span class="h-slot__label">Billedplads: luftfoto af hjem</span></div>
+      <div class="h-glass h-glass--stage" style="position:absolute;left:24%;top:22%;padding:10px 12px;border-radius:var(--radius-sm)"><div class="caption" style="color:var(--flow-solar)">SOLCELLER</div><div class="label">3,7 kW</div></div>
+      <div class="h-glass h-glass--stage" style="position:absolute;right:14%;bottom:26%;padding:10px 12px;border-radius:var(--radius-sm);border-style:dashed"><div class="caption" style="color:var(--flow-ev)">LADEBOKS · FORSLAG</div><div class="label">Lad i de billige timer</div></div></div>` },
+  { t: 'Indtjening og besparelse', h: `<div style="display:grid;gap:14px;width:100%">
+      <div class="h-glass h-glass--stage" style="padding:22px;border-radius:var(--radius-lg)"><div class="caption h-muted">Bag måleren · du sparer</div><div class="numeral" style="color:var(--success)">2.140 kr.</div><div class="caption h-muted">ved at bruge din egen strøm og flytte forbruget</div></div>
+      <div class="h-glass h-glass--stage" style="padding:22px;border-radius:var(--radius-lg)"><div class="caption h-muted">Foran måleren · du tjener</div><div class="numeral" style="color:var(--success)">860 kr.</div><div class="caption h-muted">ved at sælge fleksibilitet til elnettet</div></div>
+      <div class="caption h-muted">Eksempel for et år.</div></div>` },
+  { t: 'NRGi Smart-appen', h: `<div style="width:200px;height:340px;border-radius:40px;background:var(--stage);box-shadow:0 0 0 8px #1c1f25,0 0 0 9px #3a3f48,var(--shadow-float);padding:44px 12px 12px;display:grid;gap:8px;align-content:start">
+      <div class="caption h-muted">Dit hjem nu</div><div class="title" style="font-size:20px">1,2 kW</div>
+      <div class="h-glass h-glass--stage" style="padding:10px;border-radius:16px"><div class="caption" style="color:var(--stage-muted)">Sparet i år</div><div class="label" style="color:var(--success)">3.860 kr.</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="h-glass h-glass--stage" style="padding:10px;border-radius:16px"><div class="caption" style="color:var(--flow-solar)">Sol</div><div class="label">3,4 kW</div></div><div class="h-glass h-glass--stage" style="padding:10px;border-radius:16px"><div class="caption" style="color:var(--flow-battery)">Batteri</div><div class="label">82 %</div></div></div></div>` }];
+const slides = document.getElementById('slides'), dots = document.getElementById('dots');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 4200;
+S.forEach((s, i) => { const d = document.createElement('div'); d.className = 'sl'; d.innerHTML = s.h; slides.appendChild(d);
+  const b = document.createElement('button'); b.className = 'tab'; b.setAttribute('role', 'tab'); b.innerHTML = `<i><b></b></i>${s.t}`; b.onclick = () => go(i, true); dots.appendChild(b); });
+let cur = 0, t0 = performance.now(), paused = false;
+function go(i, user) { cur = i; t0 = performance.now(); if (user) paused = true;
+  [...slides.children].forEach((s, j) => s.classList.toggle('on', j === i));
+  [...dots.children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.querySelector('b').style.width = j < i ? '100%' : '0'; }); }
+(function loop(now) { if (!paused && !reduce) { const p = (now - t0) / DUR; dots.children[cur].querySelector('b').style.width = Math.min(1, p) * 100 + '%'; if (p >= 1) go((cur + 1) % S.length); }
+  requestAnimationFrame(loop); })(t0);
+document.getElementById('stage').addEventListener('pointerenter', () => paused = true);
+document.getElementById('stage').addEventListener('pointerleave', () => { paused = false; t0 = performance.now(); });
+go(0); requestAnimationFrame(() => document.getElementById('txt').classList.add('is-in'));
+document.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>

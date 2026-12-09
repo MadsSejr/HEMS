@@ -1,0 +1,46 @@
+<!-- @dsCard group="NRGi Smart: behov og løsning" height=520 subtitle="Foran og bag måleren forklaret visuelt. Skift og se, hvor værdien skabes" -->
+<section class="h-stage" style="padding:48px;min-height:520px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <div style="max-width:560px"><div class="eyebrow h-muted">To måder at få værdi</div>
+      <div id="h" class="headline" style="margin-top:8px;transition:opacity var(--dur-short) var(--ease-out-expo)"></div>
+      <p id="p" class="body-l h-muted" style="transition:opacity var(--dur-short) var(--ease-out-expo)"></p></div>
+    <div class="h-seg" role="group" aria-label="Side af måleren"><span class="h-seg-ind" aria-hidden="true"></span>
+      <button aria-pressed="true" data-m="behind">Bag måleren</button><button aria-pressed="false" data-m="front">Foran måleren</button></div>
+  </div>
+  <svg viewBox="0 0 900 230" style="width:100%;margin-top:24px" role="img" aria-label="Hjem, elmåler og elnet">
+    <rect id="zone" x="20" y="10" width="560" height="210" rx="32" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)" style="transition:all var(--dur-medium) var(--ease-out-expo)"/>
+    <g font-family="var(--font-sans)" fill="var(--stage-ink)" font-size="14" font-weight="600" text-anchor="middle">
+      <circle cx="110" cy="80" r="28" fill="var(--stage-raised)" stroke="var(--flow-solar)" stroke-width="2"/><text x="110" y="132">Solceller</text>
+      <circle cx="250" cy="150" r="28" fill="var(--stage-raised)" stroke="var(--flow-battery)" stroke-width="2"/><text x="250" y="202">Husbatteri</text>
+      <circle cx="390" cy="80" r="28" fill="var(--stage-raised)" stroke="var(--flow-heat)" stroke-width="2"/><text x="390" y="132">Varmepumpe</text>
+      <circle cx="500" cy="150" r="28" fill="var(--stage-raised)" stroke="var(--flow-ev)" stroke-width="2"/><text x="500" y="202">Ladeboks</text>
+      <rect x="610" y="85" width="64" height="64" rx="16" fill="var(--stage-raised)" stroke="var(--stage-ink)" stroke-width="2"/><text x="642" y="176">Elmåler</text>
+      <circle cx="810" cy="117" r="36" fill="var(--stage-raised)" stroke="var(--flow-grid)" stroke-width="2"/><text x="810" y="178">Elnettet</text>
+    </g>
+    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 10">
+      <path class="fb" d="M138 80 L362 80" stroke="var(--flow-solar)"/><path class="fb" d="M110 108 L110 150 L222 150" stroke="var(--flow-solar)"/>
+      <path class="fb" d="M278 150 L472 150" stroke="var(--flow-battery)"/>
+      <path class="ff" d="M674 117 L774 117" stroke="var(--flow-grid)"/><path class="ff" d="M528 150 L560 150 L560 117 L610 117" stroke="var(--flow-battery)"/>
+    </g>
+  </svg>
+  <div class="caption h-muted">NRGi Smart styrer begge dele automatisk.</div>
+</section>
+<style>
+.fb, .ff { animation: d 1.2s linear infinite; transition: opacity var(--dur-short) var(--ease-out-expo); }
+@keyframes d { to { stroke-dashoffset: -28; } }
+@media (prefers-reduced-motion: reduce) { .fb, .ff { animation: none; } }
+</style>
+<script>
+const M = {
+  behind: { h: 'Bag måleren: du sparer.', p: 'Du bruger din egen strøm og flytter forbruget til de billigste timer. Det sker i dit hjem, før strømmen når måleren.', zone: [20, 560], fb: 1, ff: .12 },
+  front:  { h: 'Foran måleren: du tjener.', p: 'Når elnettet har brug for hjælp, sælger NRGi Smart dit hjems fleksibilitet. Batteriet afgiver strøm, eller varmepumpen holder en kort pause, og du får betaling.', zone: [590, 290], fb: .12, ff: 1 } };
+function show(m) { const d = M[m], h = document.getElementById('h'), p = document.getElementById('p'), z = document.getElementById('zone');
+  h.style.opacity = p.style.opacity = 0; setTimeout(() => { h.textContent = d.h; p.textContent = d.p; h.style.opacity = p.style.opacity = 1; }, 160);
+  z.setAttribute('x', d.zone[0]); z.setAttribute('width', d.zone[1]);
+  document.querySelectorAll('.fb').forEach(e => e.style.opacity = d.fb); document.querySelectorAll('.ff').forEach(e => e.style.opacity = d.ff); }
+const seg = document.querySelector('.h-seg'), ind = seg.querySelector('.h-seg-ind');
+const place = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
+seg.querySelectorAll('button').forEach(b => b.onclick = () => { seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); place(b); show(b.dataset.m); });
+requestAnimationFrame(() => place(seg.querySelector('[aria-pressed="true"]'))); document.fonts && document.fonts.ready.then(() => place(seg.querySelector('[aria-pressed="true"]')));
+show('behind');
+</script>

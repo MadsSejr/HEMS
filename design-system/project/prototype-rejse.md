@@ -1,22 +1,25 @@
 # Prototypens rejse
 
-Sådan bygges HEMS-universet af komponenterne. Hvert kapitel er en sektion på siden; overgangen mellem dem er en del af oplevelsen.
+Sådan bygges NRGi Smart-universet af komponenterne, med wireframen som rygrad. Hvert kapitel er en sektion; overgangen mellem dem er en del af oplevelsen.
 
 | # | Kapitel | Budskab | Komponent | Flade |
 | --- | --- | --- | --- | --- |
-| 1 | Åbning | "Dit hus. I lommen." | ScrollHero + FloatingNav | `stage` til `surface-50` |
-| 2 | Hvad er HEMS | Ét system der styrer solceller, batteri, varmepumpe og ladeboks for dig. | ParallaxReveal | `stage` |
-| 3 | Sådan flyder energien | Middag: solen sælger. Aften: batteriet tager spidslasten. Nat: elbilen lader billigt. | EnergyFlow | `stage` |
-| 4 | Fordelene | Spar, tjen, aflast. Fleksibilitet foran og bag måleren forklaret på hverdagsdansk. | ParallaxReveal (kort) | `surface-0` |
-| 5 | Appen | Se, styr og følg din besparelse. | PhoneStage | `surface-50` |
-| 6 | Det har andre opnået | Kundernes samlede besparelse over 5 år. | SpecCounter | `surface-0` |
-| 7 | Vælg din pakke | Basis, Plus, Total med enheder og besparelse. | VariantSwitcher | `stage` |
-| 8 | Kom i gang | Én primær handling: bestil rådgivning. | Button | `surface-50` |
+| 1 | Hero | "Dit hjem i lommen med NRGi Smart." CTA: Fortæl os om dine behov. | SplitHero + FloatingNav | `surface-0` med `stage`-kort |
+| 2 | Løfter | 510 kr., 7 års garanti, support døgnet rundt. | USPBar | `surface-50` |
+| 3 | Dit hjem | Fortæl hvad du har, og hvad du er interesseret i. Se det på dit eget hus. | HomeVisualizer | `stage` |
+| 4 | Se dine muligheder | Behovene fremhæver ladeboks, varmepumpe og solceller. Videre til produktsider. | ProductOptions | `surface-0` |
+| 5 | Sådan flyder energien | Middag, aften, nat. | EnergyFlow | `stage` |
+| 6 | Spar og tjen | Bag måleren sparer du, foran måleren tjener du. | MeterExplainer | `stage` |
+| 7 | Appen | Zoom ind og se, hvordan du holder styr på dit hjem. | AppTour | `surface-50` |
+| 8 | Tryghed | Serviceaftaler på hvert produkt. | ServicePlans | `stage` |
+| 9 | Gem | Gem din løsning i Mit Energi. | SaveSheet | ark over alt |
 
-**Følelsen undervejs**: tryghed (du har styr på dit hjem), stolthed (du bidrager til et grønnere net) og gevinst (du sparer og tjener).
+**Primær handling hele vejen**: forstå og fortæl om dine behov, og udforsk mulighederne. **Sekundær**: gem i Mit Energi.
+
+**Følelsen undervejs**: tryghed (du har styr på dit hjem), stolthed (du hjælper elnettet) og gevinst (du sparer og tjener).
 
 **Det skal afklares før prototypen**
 - NRGi's farver, skrift og logo.
-- Rigtige pakkenavne, priser og nøgletal med kilde.
-- Hvilke enheder HEMS styrer ved lancering.
-- Om kapitel 8 er køb, rådgivning eller tjek af egnethed.
+- Et luftfoto oppefra af et rigtigt hus, og produktfotos.
+- Indholdet af serviceaftalerne og det fjerde løfte.
+- Hvilke enheder NRGi Smart styrer ved lancering.

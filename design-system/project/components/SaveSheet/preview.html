@@ -1,0 +1,26 @@
+<!-- @dsCard group="NRGi Smart: behov og løsning" height=560 subtitle="Gem i Mit Energi: dummy-login med MitID eller navn og e-mail" -->
+<div style="position:relative;min-height:560px;background:var(--surface-50);display:grid;place-items:center">
+  <button class="h-btn h-btn--glass" id="open">Gem i Mit Energi</button>
+  <div class="h-sheet-backdrop is-open" id="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
+    <div class="h-sheet">
+      <div id="form">
+        <div class="eyebrow h-muted">Mit Energi</div>
+        <div id="t" class="title" style="margin-top:8px">Gem din løsning</div>
+        <p class="body h-muted">Så kan du komme tilbage til den og se, hvad NRGi Smart kan med dit hjem.</p>
+        <div class="caption" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span style="padding:4px 8px;border-radius:var(--radius-xs);background:var(--surface-100)">Har: solceller</span><span style="padding:4px 8px;border-radius:var(--radius-xs);background:var(--surface-100)">Interesseret i: ladeboks</span></div>
+        <button class="h-btn h-mitid" id="mitid">Log ind med MitID</button>
+        <div class="caption h-muted" style="text-align:center;margin:16px 0">eller med e-mail</div>
+        <div style="display:grid;gap:10px"><input class="h-input" placeholder="Navn" aria-label="Navn"><input class="h-input" type="email" placeholder="E-mail" aria-label="E-mail">
+          <button class="h-btn h-btn--primary" id="save" style="justify-content:center">Gem løsning</button></div>
+      </div>
+      <div id="done" hidden><div class="title">Din løsning er gemt</div><p class="body h-muted">Du finder den i Mit Energi. Vi har sendt et link til din e-mail.</p><button class="h-btn h-btn--ghost" id="close">Luk</button></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id), fin = () => { $('form').hidden = true; $('done').hidden = false; };
+$('mitid').onclick = fin; $('save').onclick = fin;
+$('close').onclick = () => $('sheet').classList.remove('is-open');
+$('open').onclick = () => { $('form').hidden = false; $('done').hidden = true; $('sheet').classList.add('is-open'); };
+$('sheet').onclick = e => { if (e.target.id === 'sheet') $('sheet').classList.remove('is-open'); };
+</script>

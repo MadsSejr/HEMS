@@ -1,0 +1,17 @@
+<!-- @dsCard group="NRGi Smart: behov og løsning" height=260 subtitle="Løfterne lige under heroen. Tallet tæller op, når rækken kommer i syne" -->
+<section style="padding:40px 48px;background:var(--surface-50)">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+    <div class="u h-reveal"><div class="numeral"><span data-to="510">0</span> kr.</div><div class="body">sparede den gennemsnitlige kunde hos NRGi i 2026</div></div>
+    <div class="u h-reveal" style="transition-delay:80ms"><div class="numeral">7 år</div><div class="body">garanti er standarden hos os</div></div>
+    <div class="u h-reveal" style="transition-delay:160ms"><div class="numeral">24/7</div><div class="body">support. Vi hjælper dig uanset dag og tidspunkt</div></div>
+    <div class="u h-reveal" style="transition-delay:240ms"><div class="numeral">1 app</div><div class="body">til hele hjemmet: sol, batteri, varme og elbil</div></div>
+  </div>
+</section>
+<style>.u{padding:24px;border-radius:var(--radius-md);background:var(--surface-0);display:grid;gap:8px;align-content:start}.u .body{color:var(--ink-muted)}</style>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('is-in'); io.unobserve(e.target);
+  const n = e.target.querySelector('[data-to]'); if (!n) return; const to = +n.dataset.to, t0 = performance.now(), d = reduce ? 1 : 1100;
+  (function st(now) { const t = Math.min(1, (now - t0) / d); n.textContent = Math.round(to * (1 - Math.pow(1 - t, 4))).toLocaleString('da-DK'); if (t < 1) requestAnimationFrame(st); })(t0); }), { threshold: .3 });
+document.querySelectorAll('.u').forEach(u => io.observe(u));
+</script>
