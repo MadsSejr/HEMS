@@ -81,17 +81,38 @@ section{position:relative}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}}@keyframes bob{to{translate:0 -10px}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.hero .ph{margin-top:24px}.fl{display:none}}
 
-/* 2 Tekst og tal */
-.reveal{padding:clamp(100px,14vw,180px) 0 clamp(60px,8vw,100px)}
+/* Trust-bånd */
+.band{background:#0b0d10;color:#fff;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.band .tr{display:flex;width:max-content;animation:mq 46s linear infinite}.band:hover .tr{animation-play-state:paused}
+.band .it{display:flex;align-items:center;gap:12px;padding:22px 36px;white-space:nowrap;font-size:16px;color:#d6d9df}
+.band .it b{font-size:22px;color:#fff;letter-spacing:-.02em}.band .it::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);margin-left:36px;opacity:.6}
+.band sup{color:var(--smut);font-size:11px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* 2 Tekst */
+.reveal{padding:clamp(100px,14vw,180px) 0 clamp(40px,6vw,80px)}
 .reveal p{font-size:clamp(28px,4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:1000px}
 .reveal p span{opacity:.14;transition:opacity .2s}
-.usp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(56px,7vw,96px)}
-.usp>div{position:relative;overflow:hidden;padding:28px 24px 24px;border-radius:28px;background:var(--bg2);display:grid;gap:8px;align-content:space-between;min-height:240px}
-.reveal .usp p{font-size:16px;font-weight:400;letter-spacing:0;line-height:1.4}
-.usp .n{font-size:clamp(48px,5.4vw,80px);font-weight:600;letter-spacing:-.045em;line-height:.95;font-variant-numeric:tabular-nums}
-.usp .n small{font-size:.42em;letter-spacing:-.02em;margin-left:.1em}
-.usp .ring{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p,0)*1%),transparent 0);opacity:.18;transition:--p 1.6s}
-@media(max-width:900px){.usp{grid-template-columns:1fr 1fr}}
+
+/* Besparelsen: jo flere enheder, jo mere sparer du */
+.sv{height:520vh;background:var(--stage)}
+.sv .st{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;display:grid;align-items:center}
+.sv .in{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:center}
+.sv .big{font-size:clamp(72px,10vw,160px);font-weight:600;letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--okd);white-space:nowrap}
+.sv .big small{font-size:.36em;letter-spacing:-.02em;margin-left:.08em;color:#fff}
+.sv .msg{position:relative;min-height:150px;margin-top:20px}.sv .msg>div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:all .6s var(--e)}.sv .msg>div.on{opacity:1;transform:none}
+.lvl{display:flex;align-items:center;gap:16px;margin-top:28px}
+.lvl svg{width:84px;height:84px;transform:rotate(-90deg)}.lvl circle{fill:none;stroke-width:8}.lvl .bgc{stroke:rgba(255,255,255,.12)}.lvl .fg{stroke:var(--mint);stroke-linecap:round;transition:stroke-dashoffset 1s var(--e)}
+.lvl b{display:block;font-size:22px;letter-spacing:-.02em}
+.steps4{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}.steps4 span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.16);font-size:14px;color:var(--smut);transition:all .4s var(--e)}
+.steps4 span i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.35;transition:opacity .4s}
+.steps4 span.on{color:#fff;border-color:var(--c);background:rgba(255,255,255,.06)}.steps4 span.on i{opacity:1}
+.mini{position:relative;aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:#1b211d url(img/home.jpg) center/cover}
+.mini .dim{position:absolute;inset:0;background:rgba(5,6,8,.55);transition:background 1s var(--e)}
+.mini .flows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plus{position:absolute;padding:8px 12px;border-radius:12px;background:rgba(10,12,16,.7);border:1px solid rgba(255,255,255,.2);font-weight:600;color:var(--okd);font-size:18px;backdrop-filter:blur(12px);animation:plus 1.8s var(--e) both;pointer-events:none;white-space:nowrap}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1;transform:translate(-50%,-30px)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
+@media(max-width:860px){.sv .in{grid-template-columns:1fr;gap:20px}.sv .msg{min-height:110px}.lvl{margin-top:12px}}
 
 /* 3 En dag med NRGi Smart */
 .day{height:520vh;background:var(--stage)}
@@ -124,39 +145,45 @@ section{position:relative}
 @media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bt.big{grid-column:span 2;grid-row:span 1;min-height:420px}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.bt.big,.bt.wide{grid-column:auto}}
 
-/* 5 Kunder */
-.proof{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-.proof .score{font-size:clamp(96px,12vw,180px);font-weight:600;letter-spacing:-.06em;line-height:.9}
-.quotes{display:grid;gap:14px}
-.q{padding:24px;border-radius:24px;background:var(--bg);display:grid;gap:12px}
-.q p{font-size:18px;line-height:1.45;letter-spacing:-.01em}
-@media(max-width:860px){.proof{grid-template-columns:1fr}}
+/* Styr dit hjem og hjælp elnettet */
+.ctl{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:center;margin-top:40px}
+.ctl .ph{display:grid;place-items:center;--pw:300px}
+.dv{display:flex;align-items:center;gap:.6em;width:100%;text-align:left;font:inherit;color:#fff;cursor:pointer}
+.dv .dt{width:.7em;height:.7em;border-radius:50%;background:var(--c);flex:none}
+.dv.sel{box-shadow:0 0 0 2px var(--c)}
+.dv .tg{margin-left:auto;transition:background .3s}.dv .tg::after{transition:right .3s}.dv.off .tg{background:#3a3f48}.dv.off .tg::after{right:1.05em}
+.gbtn{width:100%;min-height:2.6em;border-radius:99px;border:0;background:var(--mint);color:#04130f;font:600 1em var(--f);cursor:pointer}
+.load{display:flex;align-items:flex-end;gap:3%;height:5.5em}.load i{flex:1;border-radius:.25em;background:rgba(255,255,255,.2);transition:height .8s var(--e),background .6s}
+.coin{position:absolute;z-index:6;padding:8px 14px;border-radius:99px;background:var(--okd);color:#04130f;font-weight:700;font-size:16px;pointer-events:none;transition:left 1.2s var(--e),top 1.2s var(--e),opacity .4s}
+.pin.hl .o{transform:scale(1.35);transition:transform .4s var(--sp)}.pin.dimp{opacity:.35}
+.pin .o{transition:transform .4s var(--sp)}
+.busy path.g{stroke:#ff8a8a!important}
+@media(max-width:900px){.ctl{grid-template-columns:1fr}.ctl .ph{--pw:260px}}
 
-/* 6 Produkter */
-.plp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
-.pc{border-radius:28px;background:var(--bg);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform .4s var(--e),box-shadow .4s var(--e)}
-.pc:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
-.pc .im{position:relative;aspect-ratio:4/3;background:#15171b center/cover;cursor:pointer;border:0;padding:0;display:block;width:100%}
-.pc .bdg{position:absolute;left:16px;top:16px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,255,255,.88);color:#0b0d10}
-.pc .bd{padding:22px 24px 24px;display:grid;gap:12px;align-content:start}
-.pc .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.pc .pr b{font-size:22px;letter-spacing:-.02em}
-.pc .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.sw{display:flex;gap:8px;align-items:center}
-.sw button{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);outline-offset:3px}
+/* 6 Produkter: scene med faner */
+.ptabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:36px;padding:4px}
+.ptabs button{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;border:0;background:var(--bg);color:var(--ink);font:500 16px var(--f);cursor:pointer;transition:all .3s var(--e)}
+.ptabs button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.pshero{position:relative;margin-top:20px;aspect-ratio:21/9;min-height:460px;border-radius:32px;overflow:hidden;background:#15171b;color:#fff}
+.psl{position:absolute;inset:0;background:#15171b center/cover;opacity:0;transform:scale(1.06);transition:opacity .8s var(--e),transform 1.6s var(--e)}.psl.on{opacity:1;transform:none}
+.pshero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,8,.92),rgba(5,6,8,.2) 55%,transparent),linear-gradient(90deg,rgba(5,6,8,.55),transparent 55%);pointer-events:none}
+.pscap{position:absolute;z-index:2;left:clamp(24px,4vw,48px);right:clamp(24px,4vw,48px);bottom:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.pscap .fade{animation:rise .7s var(--e) both}
+.specs3{display:flex;gap:clamp(20px,3vw,48px)}.specs3 div{display:grid;gap:4px}.specs3 b{font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1;white-space:nowrap}.specs3 span{font-size:13px;color:#c9cdd4}
+.psbody{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin-top:20px}
+.psbody>div{border-radius:28px;background:var(--bg);padding:clamp(24px,3vw,36px);display:grid;gap:18px;align-content:start}
+.sw{display:flex;gap:10px;align-items:center}
+.sw button{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);outline-offset:3px}
 .sw button[aria-pressed=true]{outline:2px solid var(--ink)}
 .add[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .slot{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.12);font-size:12px;color:#fff}
-.pc .im .slot{position:absolute;left:16px;bottom:16px}
-@media(max-width:980px){.plp{grid-template-columns:1fr 1fr}}@media(max-width:620px){.plp{grid-template-columns:1fr}}
+@media(max-width:900px){.pscap{grid-template-columns:1fr}.psbody{grid-template-columns:1fr}.pshero{aspect-ratio:4/5;min-height:0}}
 
 /* Hurtigvisning og ark */
 .mo{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,6,8,.55);opacity:0;pointer-events:none;transition:opacity .3s var(--e)}
 .mo.on{opacity:1;pointer-events:auto}
-.qv{position:relative;width:min(1040px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:32px;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:1.05fr 1fr;transform:translateY(24px) scale(.98);transition:transform .4s var(--e)}
-.mo.on .qv,.mo.on .sheet{transform:none}
-.qv .im{min-height:520px;background:#15171b center/cover;transition:background-image .3s}
-.qv .bd{padding:36px;display:grid;gap:18px;align-content:start}
+.mo.on .sheet{transform:none}
 .x{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font:500 20px var(--f)}
 .opt{display:grid;gap:10px}
 .opt label{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);cursor:pointer;transition:border-color .2s}
@@ -172,7 +199,6 @@ select.inp{appearance:auto}
 .sheet{width:min(460px,100%);padding:32px;border-radius:28px;background:var(--bg);color:var(--ink);box-shadow:0 40px 100px -20px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);transition:transform .35s var(--e);position:relative}
 .mitid{background:#0060e6;color:#fff;width:100%}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--brand);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-@media(max-width:860px){.qv{grid-template-columns:1fr}.qv .im{min-height:260px}.qv .bd{padding:24px}}
 
 /* 7 Dit hjem */
 .home .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -203,6 +229,7 @@ select.inp{appearance:auto}
 .pin.want .cd{border-style:dashed}
 .pin .cd .k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}.pin .cd .v{font-size:18px;font-weight:600;letter-spacing:-.02em}.pin .cd .s{font-size:12px;color:var(--smut)}
 .save{position:absolute;right:16px;top:16px;padding:16px 20px;border-radius:22px;background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);text-align:right}
+.save .lv{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--smut)}.save .lv svg{width:34px;height:34px;transform:rotate(-90deg)}.save circle{fill:none;stroke-width:5}
 .save .num{font-size:clamp(30px,3.4vw,46px);display:block;line-height:1.05;color:var(--okd)}
 .side{padding:24px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
 .rl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
@@ -252,7 +279,7 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
   <div class="logo">NRGi Smart</div>
   <div class="wrap in">
     <div>
-      <a class="rate gl dk" href="#kunder" style="text-decoration:none"><span class="stars" data-stars></span><span><b>4,8</b> på Trustpilot</span><span class="mut" style="color:var(--smut)">10.000+ anmeldelser</span></a>
+      <a class="rate gl dk" href="#spar" style="text-decoration:none"><span class="stars" data-stars></span><span><b>4,8</b> på Trustpilot</span><span class="mut" style="color:var(--smut)">10.000+ anmeldelser</span></a>
       <h1 class="d1" style="margin-top:28px;font-size:clamp(40px,5.4vw,82px)">Få mere ud af energien i dit hjem. Helt automatisk.</h1>
       <p class="lead" style="margin-top:22px;max-width:520px">Dit hjem i lommen. NRGi Smart samler din ladeboks, dine solceller, dit batteri og din varmepumpe i MitNRGi og sparer dig penge hver dag.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn pri" href="#hjem">Fortæl os om dine behov</a><a class="btn gl" href="#produkter">Se produkterne</a></div>
@@ -266,16 +293,27 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
   </div>
 </section>
 
-<!-- 2 Tekst og store tal -->
+<!-- Trust-bånd -->
+<div class="band" aria-label="Det siger tallene"><div class="tr" id="band"></div></div>
+
+<!-- 2 Tekst -->
 <section class="reveal"><div class="wrap">
   <p id="rv">NRGi Smart styrer dine enheder for dig. Du bruger strømmen, når den er billigst, får mere ud af din egen strøm og får betaling, når dit hjem hjælper elnettet.</p>
-  <div class="usp">
-    <div class="rv" style="--c:var(--okd)"><span class="ring" aria-hidden="true"></span><div class="n num" data-to="510" data-suf=" kr.">0</div><p class="mut">sparede vores kunder i gennemsnit i 2026</p></div>
-    <div class="rv" style="--c:var(--mint)"><span class="ring" aria-hidden="true"></span><div class="n num" data-to="4.8" data-dec="1" data-suf="/5">0</div><p class="mut">på Trustpilot fra over 10.000 anmeldelser</p></div>
-    <div class="rv" style="--c:var(--batt)"><span class="ring" aria-hidden="true"></span><div class="n num" data-to="24" data-suf="/7">0</div><p class="mut">support, uanset dag og tidspunkt</p></div>
-    <div class="rv" style="--c:var(--heat)"><span class="ring" aria-hidden="true"></span><div class="n num" data-to="1" data-suf=" app">0</div><p class="mut">til ladeboks, solceller, batteri og varmepumpe</p></div>
-  </div>
 </div></section>
+
+<!-- Besparelsen -->
+<section class="sv" id="spar" aria-label="Jo flere enheder, jo mere sparer du">
+  <div class="st"><div class="wrap in">
+    <div>
+      <p class="eb" id="svEb">Den gennemsnitlige kunde sparede</p>
+      <div class="big" id="svN" aria-live="polite">0<small> kr.</small></div>
+      <div class="msg" id="svMsg"></div>
+      <div class="lvl"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" id="svRing" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><div><span class="sm" style="color:var(--smut)">Smart-niveau</span><b id="svLvl">Ikke koblet på endnu</b></div></div>
+      <div class="steps4" id="svSteps"></div>
+    </div>
+    <div class="mini" id="svMap"><div class="dim" id="svDim"></div><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
+  </div></div>
+</section>
 
 <!-- 3 En dag med NRGi Smart -->
 <section class="day" id="app" aria-label="En dag med NRGi Smart">
@@ -309,37 +347,37 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
   </div>
 </div></section>
 
-<!-- 5 Kunder -->
-<section class="pad" id="kunder"><div class="wrap proof">
-  <div><p class="eb">Det siger vores kunder</p><div class="score num" style="margin-top:12px" data-to="4.8" data-dec="1">0</div><div class="stars" data-stars style="font-size:32px;margin-top:8px"></div><p class="lead" style="margin-top:16px">ud af 5 på Trustpilot fra over 10.000 anmeldelser.</p></div>
-  <div class="quotes">
-    <div class="q rv" style="background:var(--bg2)"><span class="stars" data-stars></span><p>"Bilen lader bare, når det er billigst. Jeg tænker ikke over det mere, og elregningen er faldet."</p><span class="sm mut">Eksempelcitat, kunde med ladeboks</span></div>
-    <div class="q rv" style="background:var(--bg2)"><span class="stars" data-stars></span><p>"Det er rart at se det hele ét sted. Solceller, batteri og bil i én app."</p><span class="sm mut">Eksempelcitat, kunde med solceller og batteri</span></div>
-    <div class="q rv" style="background:var(--bg2)"><span class="stars" data-stars></span><p>"Supporten tog telefonen en søndag aften og løste det på fem minutter."</p><span class="sm mut">Eksempelcitat, kunde med varmepumpe</span></div>
+<!-- Styr dit hjem og hjælp elnettet -->
+<section class="stage pad" id="styr"><div class="wrap">
+  <div class="top" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <div><p class="eb">Dit hjem i lommen</p><h2 class="d2" style="margin-top:10px;max-width:820px" id="ctlH">Tryk på telefonen. Se dit hjem reagere.</h2><p class="lead" style="margin-top:14px;max-width:620px" id="ctlP">Vælg en enhed i appen, og se hvad den laver i dit hjem lige nu. Slå den til og fra, som du vil.</p></div>
+    <div class="seg" role="tablist" id="ctlMode"><button role="tab" aria-pressed="true" data-m="ctl">Styr dit hjem</button><button role="tab" aria-pressed="false" data-m="grid">Tjen penge</button></div>
+  </div>
+  <div class="ctl">
+    <div class="ph"><div class="phone" id="ctlPhone"><div class="isl"></div><div class="app" id="ctlApp"></div><div class="tabs"><span>Hjem</span><span>Spar</span><span id="tTjen">Tjen</span><span class="on" id="tEnh">Enheder</span></div></div></div>
+    <div class="map" id="ctlMap" style="aspect-ratio:16/10"><svg class="flows" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div></div>
   </div>
 </div></section>
 
 <!-- 6 Produkter -->
 <section class="pad" id="produkter" style="background:var(--bg2)"><div class="wrap">
   <p class="eb">Produkter</p>
-  <h2 class="d2" style="margin-top:10px;max-width:880px">Vælg det, der passer til dit hjem.</h2>
-  <p class="lead" style="margin-top:16px;max-width:640px">Alle produkter bliver en del af NRGi Smart. Du betaler en lav pris om måneden for hver enhed, du kobler på.</p>
-  <div class="plp" id="plp"></div>
+  <h2 class="d2" style="margin-top:10px;max-width:880px">Kom tættere på.</h2>
+  <p class="lead" style="margin-top:16px;max-width:640px">Hvert produkt bliver en del af NRGi Smart. Vælg et produkt og se, hvad det kan gøre for dig.</p>
+  <div class="ptabs" role="tablist" id="ptabs" aria-label="Produkter"></div>
+  <div class="pshero" id="pshero"><div id="psl"></div><div class="pscap" id="pscap"></div></div>
+  <div class="psbody" id="psbody"></div>
 </div></section>
 
 <!-- 7 Dit hjem -->
 <section class="home stage pad" id="hjem"><div class="wrap">
   <div class="top">
     <div><p class="eb">Fortæl os om dine behov</p><h2 class="d2" style="margin-top:10px">Se hvad det betyder for dit hjem.</h2><p class="lead" style="margin-top:14px;max-width:640px">Vælg hvad du har i dag, og hvad du er interesseret i. Vi viser, hvor det hører hjemme, og hvad du kan spare.</p></div>
-    <div class="seg" role="group" aria-label="Tidspunkt" id="tod"><button aria-pressed="true" data-t="noon">Middag</button><button aria-pressed="false" data-t="eve">Aften</button><button aria-pressed="false" data-t="night">Nat</button></div>
   </div>
   <div class="tiles" id="tiles"></div>
   <div class="lay">
-    <div class="map" id="map">
-      <div class="tint" id="tint"></div>
-      <svg class="flows" id="flows" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-      <div id="pins"></div>
-      <div class="save" aria-live="polite"><span class="xs" style="color:var(--smut)">Du kan spare ca.</span><span class="num" id="saveN">0 kr.</span><span class="xs" style="color:var(--smut)">om året</span></div>
+    <div class="map" id="map"><svg class="flows" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="pins"></div>
+      <div class="save" aria-live="polite"><span class="xs" style="color:var(--smut)">Du kan spare ca.</span><span class="num" id="saveN">0 kr.</span><span class="xs" style="color:var(--smut)">om året</span><div class="lv"><span id="lvT">Smart-niveau</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="rgba(255,255,255,.15)"/><circle id="lvR" cx="20" cy="20" r="16" stroke="var(--mint)" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" style="transition:stroke-dashoffset 1s var(--e)"/></svg></div></div>
       <label class="btn gl sm" style="position:absolute;left:16px;top:16px;cursor:pointer">Upload foto af dit hus<input type="file" id="file" accept="image/*" hidden></label>
     </div>
     <aside class="side">
@@ -378,15 +416,12 @@ details.how{margin-top:12px;font-size:14px;color:var(--smut)}details.how summary
   <h2 class="d1">Klar til et smartere hjem?</h2>
   <p class="lead" style="margin:22px auto 0;max-width:620px">Fortæl os, hvad du har, og hvad du drømmer om. Så viser vi, hvad NRGi Smart kan gøre for dig.</p>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px"><a class="btn pri" href="#hjem">Fortæl os om dine behov</a><button class="btn gl" data-save>Gem i MitNRGi</button></div>
-  <p class="foot">Prototype. Besparelser, app-skærme og kundecitater er eksempler. Gennemsnittet for 2026, Trustpilot-vurderingen og priserne er fra NRGi. Brandfarven er en pladsholder. Fotos fra Unsplash, kun til intern brug: Giorgio Trovato, Erik Mclean, Thom Holmes, Jonas Leupe, Christian Rebero Twahirwa, Watt A Lot, alpha innotec, Andersen EV, Zaptec og Vitaly Gariev.</p>
+  <p class="foot">Prototype. Besparelser, app-skærme, kundecitater og tal markeret med * er eksempler. Gennemsnittet for 2026, Trustpilot-vurderingen og priserne er fra NRGi. Brandfarven er en pladsholder. Fotos fra Unsplash, kun til intern brug: Giorgio Trovato, Erik Mclean, Thom Holmes, Jonas Leupe, Christian Rebero Twahirwa, Watt A Lot, alpha innotec, Andersen EV, Zaptec, Vitaly Gariev og Sergio Martins.</p>
 </div></section>
 
 <!-- Fast bundbjælke -->
 <div class="dock" id="dock" aria-live="polite"></div>
 <div class="toast" id="toast" role="status"></div>
-
-<!-- Hurtigvisning -->
-<div class="mo" id="qvMo" role="dialog" aria-modal="true" aria-label="Produkt"><div class="qv" id="qv"></div></div>
 
 <!-- Checkout -->
 <div class="mo" id="coMo" role="dialog" aria-modal="true" aria-labelledby="coT"><div class="sheet" id="co"></div></div>
@@ -418,7 +453,6 @@ function count(el) {
   const ring = el.parentElement.querySelector('.ring');
   (function st(n) { const t = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - t, 4); el.innerHTML = fmt(to * e, d) + (suf ? `<small>${suf}</small>` : ''); if (ring) ring.style.setProperty('--p', 100 * e); if (t < 1) requestAnimationFrame(st); })(t0);
 }
-$$('.usp .n small, .score small').forEach(() => {});
 const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
 $$('[data-to]').forEach(el => cio.observe(el));
 
@@ -472,80 +506,172 @@ function day() {
   if (i !== di) { di = i; dayShow(i); $$('.ly').forEach((l, j) => l.classList.toggle('on', j === i)); $$('#caps>div').forEach((d, j) => d.classList.toggle('on', j === i)); $$('#dprog span').forEach((d, j) => d.classList.toggle('on', j === i)); }
 }
 
+/* Trust-bånd. Tal med * er eksempler */
+const BAND = [['<span class="stars">' + STAR.repeat(5) + '</span>', '<b>4,8</b> på Trustpilot fra 10.000+ anmeldelser'], ['', '<b>510 kr.</b> sparet i gennemsnit i 2026'], ['', '<b>38.000</b> hjem med NRGi Smart<sup>*</sup>'], ['', '<b>19 mio. kr.</b> sparet af vores kunder sidste år<sup>*</sup>'], ['', '<b>24/7</b> support'], ['', '<b>120.000</b> downloads af MitNRGi<sup>*</sup>']];
+const bandHTML = BAND.map(([a, b]) => `<span class="it">${a}${b}</span>`).join('');
+$('#band').innerHTML = bandHTML + bandHTML;
+
 /* Produkter. Eksempelværdier pr. år: b = lavere elregning, f = betaling for at hjælpe elnettet */
 const P = {
-  ev: { n: 'Ladeboks', full: 'Zaptec Go 2', c: 'var(--ev)', img: 'zg-hvid', m: 29, b: 420, f: 180, badge: 'Mest populær', line: 'Lader bilen, når strømmen er billigst.', price: 'Fra 2.495 kr.',
+  ev: { n: 'Ladeboks', full: 'Zaptec Go 2', c: 'var(--ev)', img: 'zg-hvid', m: 29, b: 420, f: 180, line: 'Lader bilen, når strømmen er billigst, og tjener penge ved at holde korte pauser.',
+    spec: [['29 kr./md.', 'NRGi Smart'], ['2.495 kr.', 'ladeboks uden installation'], ['Garanti', 'på ladeboksen']],
     v: ['Support 24/7', 'Garanti', 'Lavere elregning', 'Betaling for at hjælpe elnettet', 'Samlet i én app', 'Rabat hos Circle K'],
-    x: 30, y: 72, side: 1, vv: { noon: 'Klar', eve: 'Venter', night: 'Lader 7,4 kW' }, s: 'smart opladning', pitch: 'Lad bilen i de billige timer', dir: -1 },
-  solar: { n: 'Solceller', c: 'var(--solar)', img: 'p-solar', m: 9, b: 300, f: 60, line: 'Brug mere af din egen strøm.', price: 'Kobl dine solceller på',
+    x: 30, y: 72, side: 1, live: 'Lader 7,4 kW', s: 'smart opladning', pitch: 'Lad bilen i de billige timer', dir: -1 },
+  solar: { n: 'Solceller', c: 'var(--solar)', img: 'p-solar', m: 9, b: 300, f: 60, line: 'Brug mere af din egen strøm, og sælg den, når det betaler sig.',
+    spec: [['9 kr./md.', 'NRGi Smart'], ['Op til 360 kr.', 'sparet om året*'], ['Egen strøm', 'bruges først']],
     v: ['Support 24/7', 'Lavere elregning', 'Betaling for fleksibilitet, hvor det er muligt', 'Samlet i én app'],
-    x: 44, y: 27, side: -1, vv: { noon: '3,7 kW', eve: '0,3 kW', night: '0 kW' }, s: 'producerer', pitch: 'Lav din egen strøm', dir: 1 },
-  batt: { n: 'Husbatteri', c: 'var(--batt)', img: null, m: 49, b: 650, f: 540, badge: 'Størst besparelse', line: 'Gem solstrømmen til aftenen.', price: 'Kobl dit batteri på',
+    x: 44, y: 27, side: -1, live: 'Producerer 3,4 kW', s: 'producerer', pitch: 'Lav din egen strøm', dir: 1 },
+  batt: { n: 'Husbatteri', c: 'var(--batt)', img: 'p-batt', m: 49, b: 650, f: 540, line: 'Gem solstrømmen til de dyre timer, og lad batteriet hjælpe elnettet mod betaling.',
+    spec: [['49 kr./md.', 'NRGi Smart'], ['Op til 1.190 kr.', 'sparet om året*'], ['Overvåget', 'døgnet rundt']],
     v: ['Support 24/7', 'Lavere elregning', 'Betaling for at hjælpe elnettet', 'Samlet i én app', 'Aktiv overvågning af batteriet'],
-    x: 27, y: 40, side: -1, vv: { noon: 'Lader', eve: 'Afgiver 2,4 kW', night: '64 %' }, s: 'aktiv overvågning', pitch: 'Gem solstrøm til aftenen', dir: -1 },
-  heat: { n: 'Varmepumpe luft til luft', short: 'Varmepumpe', c: 'var(--heat)', img: 'p-heat', m: 45, b: 0, f: 0, line: 'Overblik i appen og fast service.', price: 'Beregn din besparelse',
+    x: 27, y: 40, side: -1, live: '82 % · lader', s: 'aktiv overvågning', pitch: 'Gem solstrøm til aftenen', dir: -1 },
+  heat: { n: 'Varmepumpe luft til luft', short: 'Varmepumpe', c: 'var(--heat)', img: 'p-heat', m: 45, b: 0, f: 0, line: 'Overblik over din varmepumpe i appen og fast service, så den kører bedst muligt.',
+    spec: [['45 kr./md.', 'NRGi Smart'], ['Fast service', 'periodisk eftersyn'], ['24/7', 'support']],
     v: ['Support 24/7', 'Samlet i én app', 'Periodisk fysisk service'],
-    x: 60, y: 52, side: 1, vv: { noon: '0,9 kW', eve: 'Holder pause', night: '1,0 kW' }, s: '21,5 °C inde', pitch: 'Varme når strømmen er billig', dir: -1 },
-  ltv: { n: 'Varmepumpe luft til vand', short: 'Luft til vand', c: 'var(--ltv)', img: 'p-ltv', m: null, b: 0, f: 0, badge: 'Kommer snart', line: 'Smart styring af hele husets varme.', price: 'Beregn din besparelse',
+    x: 60, y: 52, side: 1, live: '21,5 °C inde', s: 'varmer billigt', pitch: 'Varme når strømmen er billig', dir: -1 },
+  ltv: { n: 'Varmepumpe luft til vand', short: 'Luft til vand', c: 'var(--ltv)', img: 'p-ltv', m: null, b: 0, f: 0, line: 'Smart styring af hele husets varme og varme vand. Kommer snart.',
+    spec: [['Snart', 'pris kommer'], ['Hele huset', 'varme og varmt vand'], ['24/7', 'support']],
     v: ['Support 24/7', 'Lavere elregning', 'Betaling for at hjælpe elnettet', 'Samlet i én app', 'Periodisk fysisk service'],
-    x: 63, y: 68, side: 1, vv: { noon: 'Varmer vand', eve: 'Holder pause', night: '1,4 kW' }, s: 'varme og vand', pitch: 'Billigere varme hele året', dir: -1 } };
+    x: 63, y: 68, side: 1, live: 'Varmer vand', s: 'varme og vand', pitch: 'Billigere varme hele året', dir: -1 } };
 const K = Object.keys(P);
 const COL = { hvid: { n: 'Hvid', c: '#f2f2f0', img: 'zg-hvid', pos: '20% 50%' }, graa: { n: 'Grå', c: '#6c7a7d', img: 'zg-graa', pos: '60% 40%' }, sort: { n: 'Sort', c: '#1d1f22', img: 'zg-sort', pos: '86% 40%' } };
-let evCol = 'hvid';
+let evCol = 'hvid', inst = false;
 const st = { ev: 'want', solar: 'have', batt: 'none', heat: 'none', ltv: 'none' };
 const monthly = k => P[k].m === null ? 'Pris kommer' : P[k].m + ' kr./md.';
-const imgCss = k => k === 'ev' ? `background-image:url(img/${COL[evCol].img}.jpg);background-position:${COL[evCol].pos}` : P[k].img ? `background-image:url(img/${P[k].img}.jpg)` : '';
+const imgCss = k => k === 'ev' ? `background-image:url(img/${COL[evCol].img}.jpg);background-position:${COL[evCol].pos}` : `background-image:url(img/${P[k].img}.jpg)`;
+const nm = k => P[k].short || P[k].n;
 
-function renderPLP() {
-  $('#plp').innerHTML = K.map(k => { const p = P[k], s = st[k];
-    const lbl = s === 'have' ? '✓ Det har jeg' : s === 'want' ? '✓ I din løsning' : '+ Tilføj til løsning';
-    return `<article class="pc rv in"><button class="im" data-qv="${k}" style="${imgCss(k)}" aria-label="Se ${p.n}">${p.badge ? `<span class="bdg">${p.badge}</span>` : ''}${p.img ? '' : '<span class="slot">Billedplads: husbatteri i garage</span>'}</button>
-      <div class="bd"><div><h3 style="font-size:22px">${p.full || p.n}</h3><p class="mut sm" style="margin-top:4px">${p.full ? p.n + '. ' : ''}${p.line}</p></div>
-      ${k === 'ev' ? `<div class="sw" role="group" aria-label="Farve">${Object.entries(COL).map(([c, o]) => `<button style="--c:${o.c}" data-col="${c}" aria-pressed="${c === evCol}" aria-label="${o.n}"></button>`).join('')}<span class="sm mut">${COL[evCol].n}</span></div>` : ''}
-      <div class="pr"><b class="num">${p.m === null ? 'Pris kommer' : p.m + ' kr./md.'}</b><span class="sm mut">${p.price}</span></div>
-      <div class="act"><button class="btn sm pri" data-qv="${k}">${k === 'ev' ? 'Vælg og køb' : k === 'heat' || k === 'ltv' ? 'Beregn besparelse' : 'Se mere'}</button><button class="btn sm sec add" data-add="${k}" aria-pressed="${s !== 'none'}">${lbl}</button></div></div></article>`; }).join('');
-  $$('#plp [data-qv]').forEach(b => b.onclick = () => openQV(b.dataset.qv));
-  $$('#plp [data-add]').forEach(b => b.onclick = () => { const k = b.dataset.add; st[k] = st[k] === 'none' ? 'want' : 'none'; changed(k); if (st[k] === 'want') toast(`${P[k].short || P[k].n} er tilføjet til din løsning`); });
-  $$('#plp [data-col]').forEach(b => b.onclick = () => { evCol = b.dataset.col; renderPLP(); });
+/* Kort over hjemmet. Fotoet er 4:3 og fylder kortet (h = højde/bredde) */
+const HOMEP = { x: 47, y: 45 }, GRIDP = { x: 4, y: 72 };
+function drawMap(root, state, o = {}) {
+  const h = o.h || .5625, cy = (.75 - h) / 2 / .75 * 100, fy = y => (y - cy) / (h / .75);
+  const X = v => v * 16, Y = v => v * h * 16, pt = q => ({ x: q.x, y: fy(q.y) });
+  const pth = (a, b) => `M${X(a.x)} ${Y(a.y)} L${X(a.x)} ${Y(b.y)} L${X(b.x)} ${Y(b.y)}`;
+  const H = pt(HOMEP), G = pt(GRIDP), gs = o.grid || 'normal';
+  const gc = gs === 'busy' ? '#ff8a8a' : gs === 'help' ? '#46d08a' : '#c2b3ff';
+  let f = `<path d="${pth(G, H)}" fill="none" style="stroke:${gc};transition:stroke .6s" stroke-width="${gs === 'normal' ? 5 : 7}" stroke-linecap="round" stroke-dasharray="6 14" class="flow ${gs === 'help' ? '' : 'rev'}"/>`;
+  const gt = { normal: 'Elnettet', busy: 'Travlt på elnettet', help: 'Elnettet er aflastet' }[gs];
+  let pins = `<div class="pin" style="left:${H.x}%;top:${H.y}%"><div class="o" style="--c:#fff"></div></div>
+    <div class="pin" data-grid style="left:${G.x}%;top:${G.y}%"><div class="o" style="--c:${gc}"></div>${o.gridCard === false ? '' : `<div class="cd" style="left:24px;top:-96px"><div class="k" style="--c:${gc}">${gt}</div>${o.gridV ? `<div class="v">${o.gridV}</div>` : ''}</div>`}</div>`;
+  for (const k of K) {
+    const p = P[k], s = state[k]; if (!s || s === 'none') continue;
+    const q = pt(p), off = o.off && o.off[k];
+    f += `<path d="${p.dir === 1 ? pth(q, H) : pth(H, q)}" fill="none" style="stroke:${p.c}" stroke-width="${s === 'have' ? 6 : 3}" stroke-linecap="round" stroke-dasharray="${s === 'have' ? '6 14' : '4 14'}" opacity="${off ? .12 : s === 'have' ? 1 : .55}" class="flow"/>`;
+    const showCard = o.cards === 'all' || (Array.isArray(o.cards) && o.cards.includes(k));
+    const val = (o.status && o.status[k]) || p.live;
+    const cd = !showCard ? '' : s === 'have' ? `<div class="k">${nm(k)}</div><div class="v">${off ? 'Slået fra' : val}</div><div class="s">${p.s}</div>` : `<div class="k">${nm(k)} · forslag</div><div class="s" style="color:#fff;font-size:14px">${p.pitch}</div>`;
+    const cls = [s, o.isNew && o.isNew[k] ? 'new' : '', o.hl === k ? 'hl' : '', off ? 'dimp' : ''].join(' ');
+    pins += `<div class="pin ${cls}" data-k="${k}" style="left:${q.x}%;top:${q.y}%;--c:${p.c}"><div class="o"></div>${cd ? `<div class="cd" style="${p.side < 0 ? 'right:26px' : 'left:26px'}">${cd}</div>` : ''}</div>`;
+  }
+  root.querySelector('.flows').innerHTML = f; root.querySelector('.pins').innerHTML = pins;
 }
 
-/* Hurtigvisning */
-const mo = id => ({ open: () => $(id).classList.add('on'), close: () => $(id).classList.remove('on') });
-const qvM = mo('#qvMo'), coM = mo('#coMo'), sbM = mo('#sb');
-function openQV(k) {
-  const p = P[k]; let body = '';
-  if (k === 'ev') body = `
-    <div><div class="sm mut" style="margin-bottom:8px">Farve: <b style="color:var(--ink)" id="qCol">${COL[evCol].n}</b></div><div class="sw" role="group" aria-label="Farve">${Object.entries(COL).map(([c, o]) => `<button style="--c:${o.c};width:34px;height:34px" data-qcol="${c}" aria-pressed="${c === evCol}" aria-label="${o.n}"></button>`).join('')}</div></div>
+/* Besparelsen: jo flere enheder, jo mere sparer du */
+const SV = [
+  { k: null, n: 510, eb: 'Den gennemsnitlige kunde sparede', h: 'i 2026 med NRGi Smart.', p: 'Og jo mere du kobler på, jo smartere bliver dit hjem. Og jo mere sparer du. Scroll og se.' },
+  { k: 'ev', n: 600, eb: 'Med en ladeboks kan dit hjem spare ca.', h: 'om året.*', p: 'Bilen lader, når strømmen er billigst, og ladeboksen får betaling for korte pauser.' },
+  { k: 'solar', n: 960, eb: 'Med solceller oveni sparer du ca.', h: 'om året.*', p: 'Dit hjem bruger din egen solstrøm først, og resten sælges, når det betaler sig.' },
+  { k: 'batt', n: 2150, eb: 'Med et husbatteri sparer du ca.', h: 'om året.*', p: 'Batteriet gemmer solstrømmen til de dyre timer og hjælper elnettet mod betaling.' },
+  { k: 'heat', n: 2150, eb: 'Et fuldt smart hjem sparer ca.', h: 'om året.*', p: 'Varmepumpen kommer med i appen med fast service. Alt styres ét sted, automatisk.' }];
+const LVL = ['Ikke koblet på endnu', 'Godt i gang', 'Smart', 'Smartere', 'Fuldt smart'];
+$('#svMsg').innerHTML = SV.map(x => `<div><p style="font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em">${x.h}</p><p class="lead" style="margin-top:10px;max-width:460px">${x.p}</p></div>`).join('');
+$('#svSteps').innerHTML = SV.slice(1).map(x => `<span style="--c:${P[x.k].c}"><i></i>${nm(x.k)}</span>`).join('');
+let svI = -1, svVal = 0;
+function bigTo(el, from, to) { const t0 = performance.now(), dur = reduce ? 1 : 1100; (function s(n) { const t = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - t, 3); el.innerHTML = fmt(Math.round(from + (to - from) * e)) + '<small> kr.</small>'; if (t < 1) requestAnimationFrame(s); })(t0); }
+function sv() {
+  const r = $('#spar').getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+  if (r.top > innerHeight * .6) return;
+  const i = Math.min(SV.length - 1, Math.floor(p * SV.length * 1.02));
+  if (i === svI) return;
+  const up = i > svI; svI = i; const x = SV[i];
+  $('#svEb').textContent = x.eb; bigTo($('#svN'), svVal, x.n); svVal = x.n;
+  $$('#svMsg>div').forEach((d, j) => d.classList.toggle('on', j === i));
+  $$('#svSteps span').forEach((d, j) => d.classList.toggle('on', j < i));
+  $('#svRing').style.strokeDashoffset = 226.2 * (1 - i / 4); $('#svLvl').textContent = LVL[i];
+  $('#svDim').style.background = i ? 'rgba(5,6,8,.22)' : 'rgba(5,6,8,.55)';
+  const state = {}, isNew = {}; SV.slice(1, i + 1).forEach(y => state[y.k] = 'have'); if (up && x.k) isNew[x.k] = true;
+  drawMap($('#svMap'), state, { h: .625, cards: x.k ? [x.k] : [], isNew, gridCard: false });
+  if (up && x.k && SV[i - 1] && x.n > SV[i - 1].n) { const q = P[x.k], b = document.createElement('div'); b.className = 'plus'; b.textContent = '+' + kr(x.n - SV[i - 1].n); const cy = (.75 - .625) / 2 / .75 * 100; b.style.left = q.x + '%'; b.style.top = ((q.y - cy) / (.625 / .75)) + '%'; $('#svMap').appendChild(b); setTimeout(() => b.remove(), 1900); }
+}
+
+/* Styr dit hjem og tjen penge */
+const CTLK = ['ev', 'solar', 'batt', 'heat'];
+const ctl = { mode: 'ctl', sel: 'batt', off: {}, grid: 'normal', earned: 420 };
+const LOAD = [40,36,34,36,44,58,70,62,50,46,44,48,52,58,70,90,100,96,80,64,54,48,44,42];
+function renderCtl() {
+  const a = $('#ctlApp');
+  if (ctl.mode === 'ctl') {
+    a.innerHTML = `<div class="hd"><span>MitNRGi</span><span>17.45</span></div><div class="t">Enheder</div>` +
+      CTLK.map(k => `<button class="w dv ${ctl.sel === k ? 'sel' : ''} ${ctl.off[k] ? 'off' : ''}" data-d="${k}" style="--c:${P[k].c}"><span class="dt"></span><span><span class="v" style="display:block">${nm(k)}</span><span class="k">${ctl.off[k] ? 'Slået fra' : P[k].live}</span></span><span class="tg" data-tg="${k}" role="switch" aria-checked="${!ctl.off[k]}" aria-label="${nm(k)} til og fra"></span></button>`).join('') +
+      `<div class="w"><div class="k">Hjemmet bruger lige nu</div><div class="v">1,2 kW · 68 % egen strøm</div></div>`;
+    $$('#ctlApp [data-d]').forEach(b => b.onclick = e => { const k = b.dataset.d; if (e.target.closest('[data-tg]')) ctl.off[k] = !ctl.off[k]; ctl.sel = k; renderCtl(); });
+    drawMap($('#ctlMap'), Object.fromEntries(CTLK.map(k => [k, 'have'])), { h: .625, cards: [ctl.sel], hl: ctl.sel, off: ctl.off, gridV: '0,4 kW' });
+  } else {
+    const g = ctl.grid;
+    a.innerHTML = `<div class="hd"><span>MitNRGi</span><span>17.45</span></div><div class="t">Tjen penge</div>
+      <div class="w hi"><div class="k">Tjent i år for at hjælpe elnettet</div><div class="big" id="earn" style="color:#46d08a">${fmt(ctl.earned, 2)} kr.</div></div>
+      <div class="w"><div class="k">Belastning på elnettet i dag</div><div class="load" style="margin-top:.5em">${LOAD.map((h, i) => `<i style="height:${g === 'help' && i >= 16 && i <= 18 ? h * .62 : h}%;background:${i >= 16 && i <= 18 ? (g === 'busy' ? '#ff8a8a' : g === 'help' ? '#46d08a' : 'rgba(255,255,255,.35)') : 'rgba(255,255,255,.2)'}"></i>`).join('')}</div></div>` +
+      (g === 'busy' ? `<div class="w"><div class="v">Der er travlt på elnettet</div><div class="k" style="margin:.3em 0 .7em">Må batteriet og ladeboksen holde pause i 15 min.?</div><button class="gbtn" id="help">Ja, hjælp elnettet</button></div>`
+        : `<div class="w"><div class="v" style="color:#46d08a">+4,20 kr.</div><div class="k" style="margin:.3em 0 .7em">Tak. Du hjalp elnettet i 15 min. Du mærkede intet.</div><button class="gbtn" id="again" style="background:rgba(255,255,255,.14);color:#fff">Se det igen</button></div>`);
+    const status = g === 'help' ? { batt: 'Pause 15 min.', ev: 'Pause 15 min.' } : {};
+    drawMap($('#ctlMap'), Object.fromEntries(CTLK.map(k => [k, 'have'])), { h: .625, cards: g === 'help' ? ['batt', 'ev'] : [], grid: g, status, gridV: g === 'busy' ? 'Spidsbelastning' : 'Tak for hjælpen' });
+    const hb = $('#help'); if (hb) hb.onclick = () => { ctl.grid = 'help'; renderCtl(); coin(); };
+    const ag = $('#again'); if (ag) ag.onclick = () => { ctl.grid = 'busy'; renderCtl(); };
+  }
+  $('#tEnh').classList.toggle('on', ctl.mode === 'ctl'); $('#tTjen').classList.toggle('on', ctl.mode === 'grid');
+}
+function coin() {
+  const from = $('#ctlMap [data-grid]').getBoundingClientRect(), to = $('#earn').getBoundingClientRect();
+  const c = document.createElement('div'); c.className = 'coin'; c.textContent = '+4,20 kr.'; c.style.position = 'fixed';
+  c.style.left = from.left + 'px'; c.style.top = from.top - 20 + 'px'; document.body.appendChild(c);
+  const start = ctl.earned; ctl.earned += 4.2;
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.style.left = to.left + 'px'; c.style.top = to.top + 'px'; }));
+  setTimeout(() => { c.style.opacity = 0; const el = $('#earn'), t0 = performance.now(); (function s(n) { const t = Math.min(1, (n - t0) / 700); if (el) el.textContent = fmt(start + 4.2 * t, 2) + ' kr.'; if (t < 1) requestAnimationFrame(s); })(t0); }, reduce ? 0 : 1200);
+  setTimeout(() => c.remove(), 1800);
+}
+const CTLTXT = { ctl: ['Tryk på telefonen. Se dit hjem reagere.', 'Vælg en enhed i appen, og se hvad den laver i dit hjem lige nu. Slå den til og fra, som du vil.'],
+  grid: ['Sådan tjener dit hjem penge.', 'Når der er travlt på elnettet, kan dit batteri og din ladeboks holde en kort pause. Det mærker du ikke, men elnettet gør. Og du får betaling for det.'] };
+$$('#ctlMode button').forEach(b => b.onclick = () => { ctl.mode = b.dataset.m; if (ctl.mode === 'grid') ctl.grid = 'busy'; $$('#ctlMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ctlH').textContent = CTLTXT[ctl.mode][0]; $('#ctlP').textContent = CTLTXT[ctl.mode][1]; renderCtl(); });
+
+/* Produktscene med faner */
+let pi = 0;
+$('#psl').innerHTML = K.map(k => `<div class="psl" data-l="${k}" style="${imgCss(k)}"></div>`).join('');
+function renderProd() {
+  const k = K[pi], p = P[k], s = st[k];
+  $('#ptabs').innerHTML = K.map((q, i) => `<button role="tab" aria-selected="${i === pi}" data-i="${i}" style="--c:${P[q].c}"><i></i>${P[q].n}</button>`).join('');
+  $$('#ptabs button').forEach(b => b.onclick = () => { pi = +b.dataset.i; renderProd(); });
+  $$('.psl').forEach(l => { l.classList.toggle('on', l.dataset.l === k); if (l.dataset.l === 'ev') l.style.cssText = imgCss('ev'); });
+  $('#pscap').innerHTML = `<div class="fade"><p class="eb" style="color:var(--mint)">${p.n}</p><h3 class="d2" style="margin-top:8px;font-size:clamp(36px,4.6vw,68px)">${p.full || p.n}</h3><p style="margin-top:10px;max-width:480px;color:#d6d9df">${p.line}</p></div>
+    <div class="specs3 fade" style="animation-delay:.1s">${p.spec.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+  const addBtn = `<button class="btn sec add" data-add aria-pressed="${s !== 'none'}">${s === 'have' ? '✓ Det har jeg' : s === 'want' ? '✓ I din løsning' : '+ Tilføj til min løsning'}</button>`;
+  let cfg = '';
+  if (k === 'ev') cfg = `
+    <div><div class="sm mut" style="margin-bottom:10px">Farve: <b style="color:var(--ink)">${COL[evCol].n}</b></div><div class="sw" role="group" aria-label="Farve">${Object.entries(COL).map(([c, o]) => `<button style="--c:${o.c}" data-col="${c}" aria-pressed="${c === evCol}" aria-label="${o.n}"></button>`).join('')}</div></div>
     <div class="opt" role="radiogroup" aria-label="Installation">
-      <label><input type="radio" name="inst" value="0" checked><span><b>Kun ladeboks</b><br><span class="sm mut">Brug din egen elektriker</span></span><span class="p">2.495 kr.</span></label>
-      <label><input type="radio" name="inst" value="1"><span><b>Med installation</b><br><span class="sm mut">Vi sender en elektriker</span></span><span class="p">4.595 kr.</span></label></div>
+      <label><input type="radio" name="inst" value="0" ${inst ? '' : 'checked'}><span><b>Kun ladeboks</b><br><span class="sm mut">Brug din egen elektriker</span></span><span class="p">2.495 kr.</span></label>
+      <label><input type="radio" name="inst" value="1" ${inst ? 'checked' : ''}><span><b>Med installation</b><br><span class="sm mut">Vi sender en elektriker</span></span><span class="p">4.595 kr.</span></label></div>
     <div class="chk"><b>Virker den med din bil?</b><select class="inp" id="car" aria-label="Vælg bilmærke"><option value="">Vælg bilmærke</option>${['Tesla','Volkswagen','Skoda','Kia','Hyundai','Polestar','Volvo','BMW','Mercedes','Audi','Toyota','Andet'].map(b => `<option>${b}</option>`).join('')}</select><p class="res" id="carRes"></p></div>
-    <div class="row" style="padding-top:4px"><span class="sm mut">NRGi Smart til ladeboksen</span><b>29 kr./md.</b></div>
-    <button class="btn pri" id="buy">Læg i kurv</button>`;
-  else if (k === 'heat' || k === 'ltv') body = `
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="buy">Læg i kurv</button>${addBtn}</div>`;
+  else if (k === 'heat' || k === 'ltv') cfg = `
     <div class="chk"><b>Hvad kan du spare med en varmepumpe?</b><p class="sm mut">Indtast din adresse. Vi henter oplysninger om dit hus og beregner din besparelse.</p>
       <form id="calcF" style="display:grid;gap:10px"><input class="inp" id="adr" placeholder="Fx Vestergade 12, 8000 Aarhus C" aria-label="Adresse" required autocomplete="street-address"><button class="btn pri">Beregn min besparelse</button></form>
-      <p class="xs mut">Åbner vores varmepumpeberegner i et nyt vindue med din adresse.</p></div>
-    <div class="row"><span class="sm mut">NRGi Smart til varmepumpen</span><b>${monthly(k)}</b></div>`;
-  else body = `
-    ${k === 'solar' ? `<div class="chk"><b>Virker det med din inverter?</b><select class="inp" id="inv" aria-label="Vælg inverter"><option value="">Vælg mærke</option>${['Huawei','SMA','Fronius','SolarEdge','Growatt','Andet','Ved ikke'].map(b => `<option>${b}</option>`).join('')}</select><p class="res" id="invRes"></p></div>` : ''}
-    <div class="row"><span class="sm mut">NRGi Smart til ${p.n.toLowerCase()}</span><b>${monthly(k)}</b></div>
-    <a class="btn sec" href="#" data-dummy>Gå til ${p.n.toLowerCase()} på nrgi.dk</a>`;
-  $('#qv').innerHTML = `<button class="x sec" data-close aria-label="Luk">×</button><div class="im" id="qIm" style="${imgCss(k)}">${p.img ? '' : '<span class="slot" style="position:absolute;margin:20px">Billedplads: husbatteri</span>'}</div>
-    <div class="bd"><div><p class="eb">${p.n}${p.badge ? ' · ' + p.badge : ''}</p><h3 class="d3" style="margin-top:6px">${p.full || p.n}</h3><p class="mut" style="margin-top:8px">${p.line}</p></div>
-    ${body}
-    <div><div class="sm" style="font-weight:600;margin-bottom:10px">Med NRGi Smart får du</div><ul class="ck2">${p.v.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <button class="lnk" data-add2="${k}" style="justify-self:start">${st[k] === 'none' ? 'Tilføj til min løsning' : 'Se din løsning'} <span>→</span></button></div>`;
-  qvM.open();
-  $('#qv [data-close]').onclick = qvM.close;
-  $$('#qv [data-qcol]').forEach(b => b.onclick = () => { evCol = b.dataset.qcol; $('#qIm').style.cssText = imgCss('ev'); $('#qCol').textContent = COL[evCol].n; $$('#qv [data-qcol]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderPLP(); });
+      <p class="xs mut">Åbner vores varmepumpeberegner i et nyt vindue med din adresse.</p></div>${addBtn}`;
+  else cfg = `${k === 'solar' ? `<div class="chk"><b>Virker det med din inverter?</b><select class="inp" id="inv" aria-label="Vælg inverter"><option value="">Vælg mærke</option>${['Huawei','SMA','Fronius','SolarEdge','Growatt','Andet','Ved ikke'].map(b => `<option>${b}</option>`).join('')}</select><p class="res" id="invRes"></p></div>` : `<div class="chk"><b>Har du allerede et husbatteri?</b><p class="sm mut">Så kobler du det på NRGi Smart i appen. Har du ikke, hjælper vi dig med at finde det rigtige.</p></div>`}
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#" data-dummy>Se ${p.n.toLowerCase()} på nrgi.dk</a>${addBtn}</div>`;
+  $('#psbody').innerHTML = `<div><div class="row"><b style="font-size:20px">Med NRGi Smart får du</b><b class="num" style="font-size:20px">${monthly(k)}</b></div><ul class="ck2">${p.v.map(x => `<li>${x}</li>`).join('')}</ul><a class="lnk" href="#hjem">Se hvordan det passer til dit hjem <span>→</span></a></div><div>${cfg}</div>`;
+  $$('#psbody [data-col]').forEach(b => b.onclick = () => { evCol = b.dataset.col; renderProd(); renderTiles(); });
+  $$('#psbody input[name=inst]').forEach(r => r.onchange = () => inst = r.value === '1');
   const car = $('#car'); if (car) car.onchange = () => { const r = $('#carRes'); r.classList.toggle('on', !!car.value); r.innerHTML = `✓ Ja. Zaptec Go 2 lader din ${car.value === 'Andet' ? 'elbil' : car.value}. Den passer til alle elbiler med Type 2 stik.`; };
   const inv = $('#inv'); if (inv) inv.onchange = () => { const r = $('#invRes'); r.classList.toggle('on', !!inv.value); r.innerHTML = ['Andet', 'Ved ikke'].includes(inv.value) ? 'Det finder vi ud af sammen. Vi tjekker din inverter, når du har fortalt os om dit hjem.' : `✓ ${inv.value} kan som regel kobles på NRGi Smart. Vi bekræfter det, når vi kender dit hjem.`; };
-  const buy = $('#buy'); if (buy) buy.onclick = () => { const inst = $('#qv input[name=inst]:checked').value === '1'; if (st.ev === 'none') { st.ev = 'want'; changed('ev'); } qvM.close(); checkout(inst); };
+  const buy = $('#buy'); if (buy) buy.onclick = () => { if (st.ev === 'none') { st.ev = 'want'; changed(); } checkout(inst); };
   const cf = $('#calcF'); if (cf) cf.onsubmit = e => { e.preventDefault(); /* Dummy-link til NRGi's varmepumpeberegner */ window.open('https://www.nrgi.dk/varmepumpe/beregner?adresse=' + encodeURIComponent($('#adr').value), '_blank', 'noopener'); };
-  $('#qv [data-add2]').onclick = () => { if (st[k] === 'none') { st[k] = 'want'; changed(k); } qvM.close(); location.hash = 'hjem'; };
-  $$('#qv [data-dummy]').forEach(a => a.onclick = e => { e.preventDefault(); toast('Her går du videre til produktsiden på nrgi.dk'); });
+  $('#psbody [data-add]').onclick = () => { st[k] = st[k] === 'none' ? 'want' : 'none'; changed(); if (st[k] === 'want') toast(`${nm(k)} er tilføjet til din løsning`); };
+  $$('#psbody [data-dummy]').forEach(a => a.onclick = e => { e.preventDefault(); toast('Her går du videre til produktsiden på nrgi.dk'); });
 }
+$('#ptabs').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pi = (pi + (e.key === 'ArrowRight' ? 1 : K.length - 1)) % K.length; renderProd(); $(`#ptabs [data-i="${pi}"]`).focus(); } });
+
+const mo = id => ({ open: () => $(id).classList.add('on'), close: () => $(id).classList.remove('on') });
+const coM = mo('#coMo'), sbM = mo('#sb');
 function checkout(inst) {
   $('#co').innerHTML = `<div style="display:grid;gap:16px;justify-items:start"><div class="spin" aria-hidden="true"></div><h3 id="coT" class="d3">Du går nu videre til checkout</h3>
     <div style="width:100%;display:grid;gap:4px"><div class="rl" style="border-color:var(--line)"><span>Zaptec Go 2, ${COL[evCol].n.toLowerCase()}${inst ? ', med installation' : ''}</span><b class="p">${inst ? '4.595' : '2.495'} kr.</b></div>
@@ -555,34 +681,18 @@ function checkout(inst) {
   coM.open(); $$('#co [data-close]').forEach(b => b.onclick = coM.close);
 }
 
-/* Dit hjem oppefra. Fotoet er 4:3 og vises som 16:9, så 12,5 % skæres af top og bund */
-const fy = y => (y - 12.5) / .75;
-const HOME = { x: 47, y: fy(45) }, GRID = { x: 4, y: fy(72) };
-let tod = 'noon'; const prev = {};
-const TINT = { noon: 'transparent', eve: 'linear-gradient(180deg,rgba(40,30,80,.35),rgba(10,10,30,.45))', night: 'rgba(4,8,20,.62)' };
-const GRIDV = { noon: 'Sælger 2,1 kW', eve: 'Aflastet', night: 'Køber billigt' };
+/* Dit hjem: sammensæt din løsning */
+const prev = {};
 function renderTiles() {
   $('#tiles').innerHTML = K.map(k => { const p = P[k], s = st[k];
-    return `<div class="tile ${s}" style="--c:${p.c}"><div class="th" style="${imgCss(k)}"><em aria-hidden="true">${s === 'have' ? '✓' : '+'}</em></div><b>${p.short || p.n}</b>
+    return `<div class="tile ${s}" style="--c:${p.c}"><div class="th" style="${imgCss(k)}"><em aria-hidden="true">${s === 'have' ? '✓' : '+'}</em></div><b>${nm(k)}</b>
       <div class="tb" role="group" aria-label="${p.n}"><button data-k="${k}" data-s="have" aria-pressed="${s === 'have'}">Har jeg</button><button data-k="${k}" data-s="want" aria-pressed="${s === 'want'}">Vil have</button></div></div>`; }).join('');
-  $$('#tiles [data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st[k] = st[k] === b.dataset.s ? 'none' : b.dataset.s; changed(k); });
+  $$('#tiles [data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; st[k] = st[k] === b.dataset.s ? 'none' : b.dataset.s; changed(); });
 }
-const X = v => v * 16, Y = v => v * 9;
-const pth = (a, b) => `M${X(a.x)} ${Y(a.y)} L${X(a.x)} ${Y(b.y)} L${X(b.x)} ${Y(b.y)}`;
 let lastSave = 0;
 function drawHome() {
-  $('#tint').style.background = TINT[tod];
-  let f = `<path d="${pth(GRID, HOME)}" fill="none" stroke="#c2b3ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 14" class="flow ${tod === 'noon' ? 'rev' : ''}" opacity="${tod === 'eve' ? .25 : 1}"/>`;
-  let pins = `<div class="pin" style="left:${HOME.x}%;top:${HOME.y}%"><div class="o" style="--c:#fff"></div></div>
-    <div class="pin" style="left:${GRID.x}%;top:${GRID.y}%"><div class="o" style="--c:var(--grid)"></div><div class="cd" style="left:24px;top:-96px"><div class="k" style="--c:var(--grid)">Elnettet</div><div class="v">${GRIDV[tod]}</div></div></div>`;
-  for (const k of K) {
-    const p = P[k], s = st[k], y = fy(p.y), pt = { x: p.x, y }; if (s === 'none') { prev[k] = s; continue; }
-    f += `<path d="${p.dir === 1 ? pth(pt, HOME) : pth(HOME, pt)}" fill="none" style="stroke:${p.c}" stroke-width="${s === 'have' ? 6 : 3}" stroke-linecap="round" stroke-dasharray="${s === 'have' ? '6 14' : '4 14'}" opacity="${s === 'have' ? 1 : .55}" class="flow"/>`;
-    const cd = s === 'have' ? `<div class="k">${p.short || p.n}</div><div class="v">${p.vv[tod]}</div><div class="s">${p.s}</div>` : `<div class="k">${p.short || p.n} · forslag</div><div class="s" style="color:#fff;font-size:14px">${p.pitch}</div>`;
-    pins += `<div class="pin ${s}${prev[k] !== s ? ' new' : ''}" style="left:${p.x}%;top:${y}%;--c:${p.c}"><div class="o"></div><div class="cd" style="${p.side < 0 ? 'right:26px' : 'left:26px'}">${cd}</div></div>`;
-    prev[k] = s;
-  }
-  $('#flows').innerHTML = f; $('#pins').innerHTML = pins;
+  const isNew = {}; K.forEach(k => { if (st[k] !== 'none' && prev[k] !== st[k]) isNew[k] = true; prev[k] = st[k]; });
+  drawMap($('#map'), st, { h: .5625, cards: 'all', isNew, gridV: 'Sælger 2,1 kW' });
 }
 function totals() {
   const sel = K.filter(k => st[k] !== 'none');
@@ -590,9 +700,10 @@ function totals() {
 }
 function animTo(el, from, to) { const t0 = performance.now(), dur = reduce ? 1 : 900; (function s(n) { const t = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - t, 3); el.textContent = kr(from + (to - from) * e); if (t < 1) requestAnimationFrame(s); })(t0); }
 function renderRec() {
-  const T = totals();
+  const T = totals(), n = T.sel.length;
   animTo($('#saveN'), lastSave, T.b + T.f); lastSave = T.b + T.f;
-  $('#rec').innerHTML = T.sel.length ? T.sel.map(k => `<div class="rl" style="--c:${P[k].c}"><i></i><span>${P[k].short || P[k].n}<small>${st[k] === 'have' ? 'Har jeg' : 'Vil have'}</small></span><span class="p">${monthly(P[k] && k)}</span></div>`).join('') +
+  $('#lvR').style.strokeDashoffset = 100.5 * (1 - n / K.length); $('#lvT').textContent = `Smart-niveau ${n} af ${K.length}`;
+  $('#rec').innerHTML = n ? T.sel.map(k => `<div class="rl" style="--c:${P[k].c}"><i></i><span>${nm(k)}<small>${st[k] === 'have' ? 'Har jeg' : 'Vil have'}</small></span><span class="p">${monthly(k)}</span></div>`).join('') +
     `<div class="tot"><span>Pr. måned</span><b class="num" style="font-size:22px">${T.m} kr.${T.tbd ? ' +' : ''}</b></div>
      <div class="tot" style="padding-top:6px"><span>Du kan spare ca.</span><b class="num" style="font-size:22px;color:var(--okd)">${kr(T.b + T.f)} om året</b></div>
      <details class="how"><summary>Sådan regner vi</summary><p style="margin-top:8px">Lavere elregning: ${kr(T.b)}<br>Betaling for at hjælpe elnettet: ${kr(T.f)}<br>Eksempeltal. Den gennemsnitlige kunde sparede 510 kr. i 2026.</p></details>`
@@ -607,7 +718,7 @@ function renderDock() {
   else $('#dock').innerHTML = `<span class="stars" data-stars>${STAR.repeat(5)}</span><span class="t"><b>NRGi Smart</b><span style="color:var(--smut)">4,8 på Trustpilot</span></span><a class="btn pri sm" href="#hjem">Fortæl os om dine behov</a>`;
   $$('#dock [data-save]').forEach(b => b.onclick = openSave);
 }
-function changed() { renderPLP(); renderTiles(); drawHome(); renderRec(); renderDock(); }
+function changed() { renderProd(); renderTiles(); drawHome(); renderRec(); renderDock(); }
 
 /* Gem i MitNRGi */
 const openSave = () => { $('#sF').hidden = false; $('#sD').hidden = true; sbM.open(); }, done = () => { $('#sF').hidden = true; $('#sD').hidden = false; };
@@ -617,9 +728,8 @@ $$('.mo').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.
 addEventListener('keydown', e => { if (e.key === 'Escape') $$('.mo').forEach(m => m.classList.remove('on')); });
 let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2400); };
 
-$$('#tod button').forEach(b => b.onclick = () => { tod = b.dataset.t; $$('#tod button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawHome(); });
 $('#file').onchange = e => { const fl = e.target.files[0]; if (fl) $('#map').style.backgroundImage = `url(${URL.createObjectURL(fl)})`; };
-changed();
+changed(); renderCtl();
 
 /* Scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
@@ -629,8 +739,8 @@ function onScroll() {
   if (!reduce) $('#heroBg').style.transform = `translateY(${Math.min(scrollY, vh) * .3}px) scale(1.06)`;
   const r = rvEl.getBoundingClientRect(), t = clamp((vh * .85 - r.top) / (r.height + vh * .35));
   words.forEach((w, i) => w.style.opacity = reduce ? 1 : (i / words.length < t ? 1 : .14));
-  day();
-  const h = $('#hjem').getBoundingClientRect(), inHome = h.top < vh * .6 && h.bottom > vh * .4, endR = $('.end').getBoundingClientRect();
+  day(); sv();
+  const inView = el => { const q = el.getBoundingClientRect(); return q.top < vh * .6 && q.bottom > vh * .4; }, inHome = inView($('#hjem')) || inView($('#styr')), endR = $('.end').getBoundingClientRect();
   $('#dock').classList.toggle('on', scrollY > vh * .8 && !inHome && endR.top > vh * .5);
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); addEventListener('resize', onScroll); onScroll();
